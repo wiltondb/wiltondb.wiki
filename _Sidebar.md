@@ -1,20 +1,20 @@
 <details open>
-  <summary>WiltonDB</summary>
+  <summary><b>WiltonDB</b></summary>
 
-* [Home](Home)
-* [Getting Started](GettingStarted)
+* [**Home**](Home)
+* [**Getting Started**](GettingStarted)
 </details>
 
 <details>
-  <summary>Packages</summary>
+  <summary><b>Packages</b></summary>
 
-* [Ubuntu](Ubuntu)
-* [Fedora](Fedora)
+* [**Ubuntu**](Ubuntu)
+* [**Fedora**](Fedora)
 </details>
 
 <details>
-  <summary>todo</summary>
+  <summary><b>todo</b></summary>
 
-* [todo1](Ubuntu)
-* [todo2](Fedora)
+* [**todo1**](Ubuntu)
+* [**todo2**](Fedora)
 </details>
