@@ -3,7 +3,7 @@
  - [Prerequisites](#prerequisites)
  - [Copying DB cluster files](#copying-db-cluster-files)
  - [Creating new Windows service](#creating-new-windows-service)
- - [Initializing new DB cluster from scratch](initializing-new-db-cluster-from-scratch)
+ - [Initializing new DB cluster from scratch](#initializing-new-db-cluster-from-scratch)
 
 Prerequisites
 -------------
