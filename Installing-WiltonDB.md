@@ -66,7 +66,7 @@ Usually problem details will be available in system Event Viewer under "MsiInsta
 
 ![trouble_03](https://github.com/wiltondb/wiltondb/assets/9497509/1eca052b-4b44-4bfe-8313-02a2797eda7d)
 
-[Database cluster](https://www.postgresql.org/docs/15/creating-cluster.html) is created automatically during installation in `data` directory inside the installation directory. In case when `data` directory already exists on this path (for example: remained there from a previous installation), cluster creation is skipped and the service attempts to use existing `data` directory.
+[Database cluster](https://www.postgresql.org/docs/15/creating-cluster.html) is created automatically during installation in `<install_dir>/data` directory inside the installation directory. In case when `data` directory already exists on this path (for example: remained there from a previous installation), cluster creation is skipped and the service attempts to use existing `data` directory.
 
 ![trouble_04](https://github.com/wiltondb/wiltondb/assets/9497509/450b7ed2-fb06-4cbb-919f-ef0f9f3934f3)
 
