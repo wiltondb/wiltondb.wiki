@@ -29,7 +29,7 @@ In this case WiltonDB service will start successfully, but will only listen on P
 Changing the port using Configuration tool
 ------------------------------------------
 
-Run the WiltonDB Configuration tool using `[install_dir]\bin\wdb_config.exe` path:
+Run the WiltonDB Configuration tool using `<install_dir>/bin/wdb_config.exe` path:
 
 ![config_01](https://github.com/wiltondb/wiltondb/assets/9497509/0032aa7e-d155-4530-a977-990437d74b84)
 
