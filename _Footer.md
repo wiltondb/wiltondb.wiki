@@ -1,1 +1,0 @@
-&copy; 2023 WiltonDB Software, Ireland, [info@wiltondb.com](mailto:info@wiltondb.com).
