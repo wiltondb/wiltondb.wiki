@@ -2,7 +2,7 @@
 
  - [Prerequisites](#prerequisites)
  - [Listen only on localhost by default](#listen-only-on-localhost-by-default)
- - [Change default password](#change-default-password)
+ - [Changing default password](#changing-default-password)
  - [Allowing remote connections](#allowing-remote-connections)
  - [Adding Windows Firewall rule](#adding-windows-firewall-rule)
 
@@ -26,8 +26,8 @@ netstat -nta
 
 ![remote_01](https://github.com/wiltondb/wiltondb/assets/9497509/b1989af6-dde3-47c1-be7d-57bf81496b4a)
 
-Change default password
------------------------
+Changing default password
+-------------------------
 
 Before allowing remote access is is advised to change the default password for `wilton` user to some strong secret password.
 
