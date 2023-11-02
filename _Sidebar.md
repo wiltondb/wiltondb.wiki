@@ -22,9 +22,10 @@
 <details>
   <summary><b>Getting Started on Linux</b></summary>
 
-* [**Fedora**](RPMPackages)
-* [**Ubuntu**](DEBPackages)
-* [**Docker**](DEBPackages)
+* [**RPM packages on RHEL**](RPMPackages)
+* [**DEB packages on Ubuntu**](DEBPackages)
+* [**Running in Docker**](todo)
+* [**Using sqlcmd and bcp**](todo)
 </details>
 
 <details>
