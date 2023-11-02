@@ -35,10 +35,3 @@
 * [**Data export in SSMS**](Data-export-in-SSMS)
 * [**Using bcp utility**](Using-bcp-utility)
 </details>
-
-<details>
-  <summary><b>todo</b></summary>
-
-* [**todo1**](todo)
-* [**todo2**](todo)
-</details>
