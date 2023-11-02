@@ -8,15 +8,36 @@
 </details>
 
 <details>
-  <summary><b>Packages</b></summary>
+  <summary><b>Getting Started on Windows</b></summary>
 
-* [**Ubuntu**](Ubuntu)
-* [**Fedora**](Fedora)
+* [**Installing WiltonDB**](todo)
+* [**Using SSMS with WiltonDB**](todo)
+* [**Using PgAdmin with WiltonDB**](todo)
+* [**Changing TDS port from 1433**](todo)
+* [**Allowing remote connections**](todo)
+* [**Backup and restore**](todo)
+* [**Changing DB data directory**](todo)
+</details>
+
+<details>
+  <summary><b>Getting Started on Linux</b></summary>
+
+* [**Fedora**](RPMPackages)
+* [**Ubuntu**](DEBPackages)
+* [**Docker**](DEBPackages)
+</details>
+
+<details>
+  <summary><b>Import DB from MSSQL</b></summary>
+
+* [**Schema export in SSMS**](todo)
+* [**Data export in SSMS**](todo)
+* [**Using bcp utility**](todo)
 </details>
 
 <details>
   <summary><b>todo</b></summary>
 
-* [**todo1**](Ubuntu)
-* [**todo2**](Fedora)
+* [**todo1**](todo)
+* [**todo2**](todo)
 </details>
