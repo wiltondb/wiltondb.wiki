@@ -29,7 +29,7 @@
 </details>
 
 <details>
-  <summary><b>Import DB from MSSQL</b></summary>
+  <summary><b>Import from MSSQL</b></summary>
 
 * [**Schema export in SSMS**](todo)
 * [**Data export in SSMS**](todo)
