@@ -22,8 +22,8 @@
 <details>
   <summary><b>Getting Started on Linux</b></summary>
 
-* [**RPM packages on RHEL**](RPMPackages)
-* [**DEB packages on Ubuntu**](DEBPackages)
+* [**RPM packages**](RPMPackages)
+* [**DEB packages**](DEBPackages)
 * [**Running in Docker**](Running-in-Docker)
 * [**Using sqlcmd and bcp**](Using-sqlcmd-and-bcp)
 </details>
