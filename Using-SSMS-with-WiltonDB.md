@@ -17,7 +17,7 @@ Supported functionality
 
 Microsoft SQL Server Management Studio (SSMS) can be used to connect to WiltonDB. Only the functionality covered by TDS protocol (port `1433` by default) - browsing database contensts and running SQL queries - will work from SSMS.
 
-Additional functionality commonly used with MSSQL (like performing backups and restores) cannot be used from SSMS. In general, such maintenance tasks on WiltonDB need to be performed over PostgreSQL protocol (port `5432` by default) using [PgAdmin](Using-PgAdmin-with-WiltonDB) application. 
+Additional functionality commonly used with MSSQL (like performing backups and restores) cannot be used from SSMS. In general, such maintenance tasks on WiltonDB need to be performed over PostgreSQL protocol (port `5432` by default). 
 
 Installing SSMS
 ---------------
