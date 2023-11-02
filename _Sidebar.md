@@ -14,6 +14,7 @@
 * [**Using SSMS with WiltonDB**](Using-SSMS-with-WiltonDB)
 * [**Using PgAdmin with WiltonDB**](Using-PgAdmin-with-WiltonDB)
 * [**Changing TDS port from 1433**](Changing-TDS-port-from-1433)
+* [**Creating multiple databases**](Creating-multiple-databases)
 * [**Allowing remote connections**](Allowing-remote-connections)
 * [**Backup and restore**](Backup-and-restore)
 * [**Changing DB data directory**](Changing-DB-data-directory)
