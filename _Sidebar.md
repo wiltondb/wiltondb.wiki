@@ -24,8 +24,8 @@
 
 * [**RPM packages on RHEL**](RPMPackages)
 * [**DEB packages on Ubuntu**](DEBPackages)
-* [**Running in Docker**](todo)
-* [**Using sqlcmd and bcp**](todo)
+* [**Running in Docker**](Running in Docker)
+* [**Using sqlcmd and bcp**](Using sqlcmd and bcp)
 </details>
 
 <details>
