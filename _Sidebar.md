@@ -1,7 +1,7 @@
 <img src="https://github.com/wiltondb/wiltondb/assets/9497509/093a4a4c-f0e5-4065-84b1-538327d06a2a" height="40">
 
 <details open>
-  <summary><b>Getting Started</b></summary>
+  <summary><b>Home</b></summary>
 
 * [**Getting Started**](GettingStarted)
 </details>
