@@ -3,8 +3,8 @@
  - [Prerequisites](#prerequisites)
  - [TDS and PostgreSQL ports](#tds-and-postgresql-ports)
  - [Installing PgAdmin4](#installing-pgadmin4)
- - [Connecting to database](connecting-to-database)
- - [Browsing DB contents](browsing-db-contents)
+ - [Connecting to database](#connecting-to-database)
+ - [Browsing DB contents](#browsing-db-contents)
 
 Prerequisites
 -------------
