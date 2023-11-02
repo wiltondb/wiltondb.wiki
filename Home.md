@@ -1,6 +1,3 @@
-Home
-====
-
 Welcome to WiltonDB documentation.
 
 [WiltonDB](https://wiltondb.com/) is an open source RDBMS that can work with applications written for Microsoft SQL Server. It consists of a modified [PostgreSQL](https://www.postgresql.org/) with a set of [Babelfish](https://babelfishpg.org/) extensions packaged for Windows and Linux.
@@ -9,7 +6,8 @@ This wiki tries to cover topics specific to running Babelfish on Windows (like W
 
 In general, everything from [community Babelfish documentation](https://babelfishpg.org/docs) applies to WiltonDB. Besides that, everything from [PostgreSQL documentation](https://www.postgresql.org/docs/15/index.html) also applies when using WiltonDB over PostgreSQL connection (default port `5432`).
 
-Next: [Get started](GettingStarted).
+**Next: [Get Started with WiltonDB](GettingStarted)**
+
 
 
 
