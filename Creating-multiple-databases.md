@@ -48,8 +48,8 @@ Refresh the tree on the left and check that `mydb1` database is there and its co
 
 ![createdb_02](https://github.com/wiltondb/wiltondb/assets/9497509/28ebad10-9a79-4ce9-8d19-5fc481d297a3)
 
-Browsing database contensts in PgAdmin
---------------------------------------
+Browsing database contents in PgAdmin
+-------------------------------------
 
 Open a connection to WiltonDB from PgAdmin and navigate to `mydb1_dbo` schema in `wilton` database. Check that the same tables with the same data are available there:
 
