@@ -3,6 +3,7 @@
 <details open>
   <summary><b>Home</b></summary>
 
+* [**Home**](Home)
 * [**Getting Started**](GettingStarted)
 </details>
 
