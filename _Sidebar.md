@@ -16,7 +16,6 @@
 * [**Creating multiple databases**](Creating-multiple-databases)
 * [**Changing TDS port from 1433**](Changing-TDS-port-from-1433)
 * [**Allowing remote connections**](Allowing-remote-connections)
-* [**Backup and restore**](Backup-and-restore)
 * [**Changing DB data directory**](Changing-DB-data-directory)
 </details>
 
