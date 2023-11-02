@@ -4,19 +4,19 @@
   <summary><b>Home</b></summary>
 
 * [**Home**](Home)
-* [**Getting Started**](GettingStarted)
+* [**Getting Started**](Getting Started)
 </details>
 
 <details>
   <summary><b>Getting Started on Windows</b></summary>
 
-* [**Installing WiltonDB**](todo)
-* [**Using SSMS with WiltonDB**](todo)
-* [**Using PgAdmin with WiltonDB**](todo)
-* [**Changing TDS port from 1433**](todo)
-* [**Allowing remote connections**](todo)
-* [**Backup and restore**](todo)
-* [**Changing DB data directory**](todo)
+* [**Installing WiltonDB**](Installing WiltonDB)
+* [**Using SSMS with WiltonDB**](Using SSMS with WiltonDB)
+* [**Using PgAdmin with WiltonDB**](Using PgAdmin with WiltonDB)
+* [**Changing TDS port from 1433**](Changing TDS port from 1433)
+* [**Allowing remote connections**](Allowing remote connections)
+* [**Backup and restore**](Backup and restore)
+* [**Changing DB data directory**](Changing DB data directory)
 </details>
 
 <details>
