@@ -2,8 +2,8 @@
 
 DEB packages are provided for Ubuntu 20.04 and later, they are built on [Ubuntu Launchpad](https://documentation.ubuntu.com/launchpad/en/latest/) service. These packages are based on `postgresql-15` Ubuntu package.
 
-Install WiltonDB from PPA
--------------------------
+Install WiltonDB on Ubuntu
+--------------------------
 
 ```
 $ lsb_release -a
