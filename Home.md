@@ -6,7 +6,7 @@ This wiki tries to cover topics specific to running Babelfish on Windows (like W
 
 In general, everything from [community Babelfish documentation](https://babelfishpg.org/docs) applies to WiltonDB. Besides that, everything from [PostgreSQL documentation](https://www.postgresql.org/docs/15/index.html) also applies when using WiltonDB over PostgreSQL connection (default port `5432`).
 
-**Next: [Get Started with WiltonDB](GettingStarted)**
+**Next: [Get Started with WiltonDB](Getting-Started)**
 
 
 
