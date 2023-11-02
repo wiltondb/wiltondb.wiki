@@ -10,7 +10,6 @@
 <details>
   <summary><b>Getting Started on Windows</b></summary>
 
-* [**Getting Started on Windows**](GettingStartedOnWindows)
 * [**Installing WiltonDB**](todo)
 * [**Using SSMS with WiltonDB**](todo)
 * [**Using PgAdmin with WiltonDB**](todo)
@@ -23,7 +22,6 @@
 <details>
   <summary><b>Getting Started on Linux</b></summary>
 
-* [**Getting Started on Linux**](GettingStartedOnLinux)
 * [**RPM packages on RHEL**](RPMPackages)
 * [**DEB packages on Ubuntu**](DEBPackages)
 * [**Running in Docker**](todo)
