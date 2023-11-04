@@ -1,1 +1,1 @@
-See an error or have a question - [open an issue](https://github.com/wiltondb/wiltondb/issues) or send an email to [info@wiltondb.com](mailto:info@wiltondb.com)
+See an error or have a question: [open an issue](https://github.com/wiltondb/wiltondb/issues) or send an email to [info@wiltondb.com](mailto:info@wiltondb.com).
