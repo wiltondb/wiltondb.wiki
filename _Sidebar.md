@@ -25,7 +25,7 @@
 * [**RPM packages**](RPMPackages)
 * [**DEB packages**](DEBPackages)
 * [**Running in Docker**](Running-in-Docker)
-* [**Using sqlcmd and bcp**](Using-sqlcmd-and-bcp)
+* [**Using sqlcmd on Linux**](Using-sqlcmd-on-Linux)
 </details>
 
 <details>
@@ -33,5 +33,5 @@
 
 * [**Schema export in SSMS**](Schema-export-in-SSMS)
 * [**Data export in SSMS**](Data-export-in-SSMS)
-* [**Using sqlcmd on Linux**](Using-sqlcmd-on-Linux)
+* [**Data export and import with bcp**](Data-export-and-import-with-bcp)
 </details>
