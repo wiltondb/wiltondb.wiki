@@ -33,5 +33,5 @@
 
 * [**Schema export in SSMS**](Schema-export-in-SSMS)
 * [**Data export in SSMS**](Data-export-in-SSMS)
-* [**Using bcp utility**](Using-bcp-utility)
+* [**Using sqlcmd on Linux**](Using-sqlcmd-on-Linux)
 </details>
