@@ -1,4 +1,4 @@
-Welcome to WiltonDB documentation.
+**Welcome to WiltonDB documentation.**
 
 [WiltonDB](https://wiltondb.com/) is an open source RDBMS that can work with applications written for Microsoft SQL Server. It consists of a modified [PostgreSQL](https://www.postgresql.org/) with a set of [Babelfish](https://babelfishpg.org/) extensions packaged for Windows and Linux.
 
