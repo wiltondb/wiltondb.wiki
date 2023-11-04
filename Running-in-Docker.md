@@ -42,7 +42,7 @@ $ exit
 # systemctl restart postgresql
 ```
 
-Now WiltonDB is running in container with ports `1433` and `5432` exposed to host machine. Connecting from host [with sqlcmd](Using-sqlcmd-and-bcp) we can check the running version:
+Now WiltonDB is running in container with ports `1433` and `5432` exposed to host machine. Connecting from host [with sqlcmd](Using-sqlcmd-on-Linux) we can check the running version:
 
 ```
 sqlcmd -S 127.0.0.1,1433 -U wilton -P foobar
