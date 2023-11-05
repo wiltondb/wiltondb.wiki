@@ -61,7 +61,7 @@ PostgreSQL 15.4 (EL 1:15.4.wiltondb3.3_2-2.el8) on x86_64-redhat-linux-gnu (Babe
 Running WiltonDB in container directly
 --------------------------------------
 
-It is possible to run WiltonDB in container running `/usr/bin/postgresql` directly without systemd. Though `wiltondb-setup` script won't work without systemd, so we need to copy existing DB cluster initialized with `wiltondb-setup` or to create a custom DB cluster with Babelfish (to do so some additional scripting is needed taking [wiltondb-setup](https://github.com/wiltondb/wdb_el_rpm/blob/90f340c2cf55e8eb481f4c35ae01be38b92cc9ee/wiltondb-setup) as a starting point). Here we assume that DB cluster with Babelfish extensions already exists in some directory on a host machine.
+It is possible to run WiltonDB in container running `/usr/bin/postgres` directly without systemd. Though `wiltondb-setup` script won't work without systemd, so we need to copy existing DB cluster initialized with `wiltondb-setup` or to create a custom DB cluster with Babelfish (to do so some additional scripting is needed taking [wiltondb-setup](https://github.com/wiltondb/wdb_el_rpm/blob/90f340c2cf55e8eb481f4c35ae01be38b92cc9ee/wiltondb-setup) as a starting point). Here we assume that DB cluster with Babelfish extensions already exists in some directory on a host machine.
 
 The following simplistic Dockerfile can be used to build a container with WiltonDB:
 
