@@ -31,6 +31,6 @@
 <details>
   <summary><b>Import data from MSSQL</b></summary>
 
-* [**Schema and data export with SSMS**](Schema-and-data-export-with-SSMS)
-* [**Data export with bcp**](Data-export-with-bcp)
+* [**Schema and data import with SSMS**](Schema-and-data-import-with-SSMS)
+* [**Data import with bcp**](Data-import-with-bcp)
 </details>
