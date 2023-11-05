@@ -72,6 +72,6 @@ With large databases it may be not practical to export all the data into a singl
 
 ![08](https://github.com/wiltondb/wiltondb/assets/9497509/2584ae60-e90c-4ec9-9e03-91a89989ad23)
 
-Or [bcp utility](https://learn.microsoft.com/en-us/sql/tools/bcp-utility?view=sql-server-ver16) can be used to perform the export/import in binary format. 
+Alternatively, [bcp utility](https://learn.microsoft.com/en-us/sql/tools/bcp-utility?view=sql-server-ver16) can be used to perform the export/import in binary format. 
 
 **Next: [Data import with sqlcmd](Data-import-with-bcp)**
