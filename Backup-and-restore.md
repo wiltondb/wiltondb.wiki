@@ -47,6 +47,9 @@ Note, such multi-table backups over TDS connection with `bcp` or other tools **d
 Dump backups over PostgreSQL connection
 ---------------------------------------
 
-Dump backups over PostgreSQL connection use MVCC features (automatically enable [](https://www.postgresql.org/docs/15/transaction-iso.html#XACT-SERIALIZABLE))
+Dump backups over PostgreSQL connection use [MVCC](https://en.wikipedia.org/wiki/Multiversion_concurrency_control) features (automatically enable [Serializable isolation level](https://www.postgresql.org/docs/15/transaction-iso.html#XACT-SERIALIZABLE)) to allow doing consistent backups on live databases.
+
+WiltonDB distribution includes Babelfish-modified versions of [pg_dump](https://www.postgresql.org/docs/15/app-pgdump.html) and [pg_dumpall](https://www.postgresql.org/docs/15/app-pg-dumpall.html) utilities that, in addition to starndard functionality, allow to backup the contents of Babelfish-specific system catalogs.
+
 
 
