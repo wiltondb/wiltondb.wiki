@@ -95,7 +95,7 @@ set PGPASSWORD=wilton
 "c:\Program Files\WiltonDB Software\wiltondb3.3\bin\pg_restore.exe" -h 127.0.0.1 -p 5432 -U wilton -d wilton -Fd tmp2
 ```
 
-One necessary feature that is currently lacking in WiltonDB is the ability to restore the logical database under the different name. It is currently not possible neither backup the database under different name nor to easily rename the existing database (to do this Babelfish catalogs needs to be updated in a non-trivial way). This feature is being worked on.
+One necessary feature that is currently lacking in WiltonDB is the ability to restore logical database under the different name. It is currently not possible neither backup the database under different name nor to easily rename the existing database (to do this Babelfish catalogs needs to be updated in a non-trivial way). This feature is being worked on.
  
 
 
