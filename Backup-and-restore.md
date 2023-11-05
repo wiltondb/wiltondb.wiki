@@ -84,7 +84,7 @@ set PGPASSWORD=wilton
 
 Two directories `tmp1` and `tmp2` will be created with compressed DB contents.
 
-To check the restore into an empty DB cluster lets uninstall WiltonDB, delete `C:\Program Files\WiltonDB Software\wiltondb3.3\data` directory and install it again, so new cluster will be initialized.
+To check the restore into an empty DB cluster lets uninstall WiltonDB, delete `C:\Program Files\WiltonDB Software\wiltondb3.3\data` directory and run the installer again it again, so new cluster will be initialized.
 
 Now we can restore logical databases one by one the following way:
 
