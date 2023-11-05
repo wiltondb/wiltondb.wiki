@@ -17,6 +17,7 @@
 * [**Changing TDS port from 1433**](Changing-TDS-port-from-1433)
 * [**Allowing remote connections**](Allowing-remote-connections)
 * [**Changing DB data directory**](Changing-DB-data-directory)
+* [**Backup and restore**](Backup-and-restore)
 </details>
 
 <details>
