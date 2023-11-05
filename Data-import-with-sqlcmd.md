@@ -16,7 +16,7 @@ Prerequisites
 Export data to SQL file
 -----------------------
 
-We will use [AdventureWorks](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure?view=sql-server-ver16&tabs=ssms) sample.
+We will use [AdventureWorks](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure?view=sql-server-ver16&tabs=ssms) sample database.
 
 The process of exporting data to plain-text SQL file is the same as with [schema export](Schema-import-with-SSMS#export-schema-to-sql-file) just the "Types of data to script" option in "Advanced" settings needs to be changed to "Data only":
 
@@ -37,7 +37,7 @@ sqlcmd -S 127.0.0.1,7433 -U wilton -P wilton -d adventureworks2019 -i aw_data.sq
 
 After import is complete we can run the query (taken from [here](https://github.com/miraytopal/AdventureWorks-DB-SQL-Queries-and-PowerBi/blob/28cbf97f316ed4cbcfede8dfc948b0aafe2e8d67/sales-dashboard-SQL-scripts/total-sales-by-category.sql)) to check that the calculation results are the same on MSSQL and WiltonDB:
 
-```
+```sql
 SELECT t2.ProductCategoryID, 
 	   t2.Name, 
 	   SUM(LineTotal) AS TotalAmount
