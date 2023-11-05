@@ -22,7 +22,7 @@ We will use [AdventureWorks](https://learn.microsoft.com/en-us/sql/samples/adven
 
 As you can see from [SQL file export example](https://github.com/wiltondb/wiltondb/wiki/Data-import-with-sqlcmd#export-data-to-sql-file), even with a sample DB the size of exported data can be very large. And written into plain text SQL this data takes even more space.
 
-The **b**ulk **c**opy **p**rogram [utility](https://learn.microsoft.com/en-us/sql/tools/bcp-utility?view=sql-server-ver16) (`bcp`) allows to export data from MSSQL and import it into WiltonDB. bcp supports many options for output file format, we will use the native binary format that should be the most compact and performant.
+The **b**ulk **c**opy **p**rogram [utility](https://learn.microsoft.com/en-us/sql/tools/bcp-utility?view=sql-server-ver16) (`bcp`) allows to export data from MSSQL and import it into WiltonDB. `bcp` supports many options for output file format, we will use the native binary format that should be the most compact and performant.
 
 We will use `bcp` with `Sales.SalesOrderDetail` table from AdventureWorks DB that contains 121317 rows. 
 
