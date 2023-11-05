@@ -3,7 +3,7 @@
  - [Prerequisites](#prerequisites)
  - [AdventureWorks sample DB](#adventureworks-sample-db)
  - [Export schema to SQL file](#export-schema-to-sql-file)
- - [Import schema into WiltonDB](#-mport-schema-into-wiltondb)
+ - [Import schema into WiltonDB](##import-schema-into-wiltondb)
 
 Prerequisites
 -------------
