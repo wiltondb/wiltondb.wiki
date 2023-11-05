@@ -1,6 +1,6 @@
 [WiltonDB](https://wiltondb.com/) packages for Linux are built from exactly the same sources used for Windows MSI installer. These builds in general will behave the same as [vanilla Babelfish](https://github.com/babelfish-for-postgresql/babelfish_extensions). Though they may contain patches backported from later versions of Babelfish.
 
-RPM packages are provided for EL 7, 8, 9  and Fedora. They are built on [Fedora COPR](https://docs.pagure.org/copr.copr/user_documentation.html#faq) build service.
+RPM packages are provided for EL 7, 8, 9  and Fedora. They are built on [Fedora COPR](https://copr.fedorainfracloud.org/coprs/wiltondb/wiltondb/) build service.
 
 EL packages are built against RHEL + EPEL (for EL 8 and 9) and against CentOS + EPEL (for 7), they are expected to be compatible with all [EL derivatives](https://en.wikipedia.org/wiki/Red_Hat_Enterprise_Linux_derivatives#Notable_Red_Hat_Enterprise_Linux_derivatives). These packages are based on [postgresql Fedora package](https://src.fedoraproject.org/rpms/postgresql).
 
