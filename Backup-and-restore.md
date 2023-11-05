@@ -51,5 +51,52 @@ Dump backups over PostgreSQL connection use [MVCC](https://en.wikipedia.org/wiki
 
 WiltonDB distribution includes Babelfish-modified versions of [pg_dump](https://www.postgresql.org/docs/15/app-pgdump.html) and [pg_dumpall](https://www.postgresql.org/docs/15/app-pg-dumpall.html) utilities that, in addition to starndard functionality, allow to backup the contents of Babelfish-specific system catalogs.
 
+Lets connect to WiltonDB from SSMS and create two [logical](Creating-multiple-databases) databases `tmp1` and `tmp2`:
+
+```sql
+create database tmp1
+use tmp1
+create table tab1(name1 nvarchar(max))
+insert into tab1 values('foo')
+
+create database tmp2
+use tmp2
+create table tab2(name2 nvarchar(max))
+insert into tab2 values('bar')
+```
+
+Before running `pg_dump` we need first to export global Babelfish metadata with `pg_dumpall`:
+
+```
+set PGPASSWORD=wilton
+"c:\Program Files\WiltonDB Software\wiltondb3.3\bin\pg_dumpall.exe" -h 127.0.0.1 -p 5432 -U wilton -g -f global.sql
+```
+
+`global.sql` file will be created that contains cluster-wide Babelfish metadata.
+
+To export logical databases separately we can use the following commands 
+
+```
+set PGPASSWORD=wilton
+"c:\Program Files\WiltonDB Software\wiltondb3.3\bin\pg_dump.exe" -h 127.0.0.1 -p 5432 -U wilton --bbf-database-name tmp1 -Fd -Z6 -f tmp1
+"c:\Program Files\WiltonDB Software\wiltondb3.3\bin\pg_dump.exe" -h 127.0.0.1 -p 5432 -U wilton --bbf-database-name tmp2 -Fd -Z6 -f tmp2
+```
+
+Two directories `tmp1` and `tmp2` will be created with compressed DB contents.
+
+To check the restore into an empty DB cluster lets uninstall WiltonDB, delete `C:\Program Files\WiltonDB Software\wiltondb3.3\data` directory and install it again, so new cluster will be initialized.
+
+Now we can restore logical databases one by one the following way:
+
+```
+set PGPASSWORD=wilton
+"c:\Program Files\WiltonDB Software\wiltondb3.3\bin\psql.exe" -h 127.0.0.1 -p 5432 -U wilton -d wilton -f global.sql
+"c:\Program Files\WiltonDB Software\wiltondb3.3\bin\pg_restore.exe" -h 127.0.0.1 -p 5432 -U wilton -d wilton -Fd tmp1
+"c:\Program Files\WiltonDB Software\wiltondb3.3\bin\pg_restore.exe" -h 127.0.0.1 -p 5432 -U wilton -d wilton -Fd tmp2
+```
+
+One necessary feature that is currently lacking in WiltonDB is the ability to restore the logical database under the different name. It is currently not possible neither backup the database under different name nor to easily rename the existing database (to do this Babelfish catalogs needs to be updated in a non-trivial way). This feature is being worked on.
+ 
+
 
 
