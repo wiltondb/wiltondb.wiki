@@ -1,4 +1,4 @@
-<a href="https://wiltondb.com"><img src="https://github.com/wiltondb/wiltondb/assets/9497509/093a4a4c-f0e5-4065-84b1-538327d06a2a" height="40"></a>
+<a href="https://wiltondb.com"><img src="https://github.com/wiltondb/wiltondb/assets/9497509/4b7c3ef5-fb7e-4d90-9799-97f46717d636" height="40"></a>
 
 <details open>
   <summary><b>Home</b></summary>
