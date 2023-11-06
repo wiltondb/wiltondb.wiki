@@ -2,7 +2,7 @@
 
 To get started on Windows:
 
- - Download the latest [MSI installer](https://github.com/wiltondb/wiltondb/releases) and [run it](Installing-WiltonDB)
+ - Download the latest [MSI installer](https://github.com/wiltondb/wiltondb/releases) (direct download link: [wiltondb3.3_2.4.1.msi](https://github.com/wiltondb/wiltondb/releases/download/3.3-2-4-1/wiltondb3.3_2.4.1.msi)) and [run it](Installing-WiltonDB)
  - Setup connections from [SSMS](Using-SSMS-with-WiltonDB) and from [PgAdmin](Using-PgAdmin-with-WiltonDB)
  - If necessary, [change TDS port from 1433](Changing-TDS-port-from-1433) and [allow remote connections](Allowing-remote-connections)
  - [Import DB schema](Schema-import-with-SSMS) of your application from MSSQL
