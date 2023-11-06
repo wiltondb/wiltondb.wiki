@@ -30,7 +30,7 @@ $ sudo dnf install wiltondb
 Create DB cluster and initialize WiltonDB
 -----------------------------------------
 
-`wiltondb-setup` uses [postgresql-setup](https://github.com/devexp-db/postgresql-setup) script from EL/Fedora "postgresql" RPM package to create the DB cluster:
+`wiltondb-setup` uses [postgresql-setup](https://github.com/devexp-db/postgresql-setup) script from EL/Fedora "postgresql" RPM package to create a DB cluster:
 
 ```
 $ sudo wiltondb-setup
