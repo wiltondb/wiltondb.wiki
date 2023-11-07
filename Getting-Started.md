@@ -1,4 +1,10 @@
-**WiltonDB on Windows**
+**On this page:**
+
+ - [WiltonDB on Windows](#wiltondb-on-windows)
+ - [WiltonDB on Linux](#wiltondb-on-linux)
+
+WiltonDB on Windows
+-------------------
 
 ![installer](https://github.com/wiltondb/wiltondb/assets/9497509/c674ac94-e328-422d-9ccc-d3783753097c)
 
@@ -10,6 +16,7 @@ To get started on Windows:
  - [Import DB schema](Schema-import-with-SSMS) of your application from MSSQL
  - If you encounter a problem, or have feedback, let us know by [opening an issue](https://github.com/wiltondb/wiltondb/issues)
 
-**WiltonDB on Linux**
+WiltonDB on Linux
+-----------------
 
 To get started on Linux, depending on your distribution, see details about [RPM](RPMPackages) or [DEB](DEBPackages) packages and about [running it in Docker container](Running-in-Docker).
