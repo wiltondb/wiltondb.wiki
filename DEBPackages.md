@@ -30,7 +30,7 @@ Setting up wiltondb (3.3-2-4-1~focal) ...
 Create DB cluster and initialize WiltonDB
 -----------------------------------------
 
-Now we need to create a [database cluster](https://www.postgresql.org/docs/15/creating-cluster.html) and initialize Babelfish extensions there. DEB package includes [wiltondb-setup](https://github.com/wiltondb/wdb_ubuntu_deb/blob/cb6a64f2de3b7ff3c25500aac262861fe3b93597/debian/wiltondb-setup) script to do this. `wiltondb-setup` uses [pg_createcluster](https://manpages.ubuntu.com/manpages/trusty/en/man8/pg_createcluster.8.html) script from Ubuntu "postgresql-common" package to create the DB cluster and `postgresql` [systemd](https://en.wikipedia.org/wiki/Systemd) service. DB cluster is created in `/var/lib/postgresql/15/main` directory:
+Now we need to create a [database cluster](https://www.postgresql.org/docs/15/creating-cluster.html) and initialize Babelfish extensions there. DEB package includes [wiltondb-setup](https://github.com/wiltondb/wdb_ubuntu_deb/blob/cb6a64f2de3b7ff3c25500aac262861fe3b93597/debian/wiltondb-setup) script to do this. `wiltondb-setup` uses [pg_createcluster](https://manpages.ubuntu.com/manpages/trusty/en/man8/pg_createcluster.8.html) script from Ubuntu "postgresql-common" package to create the DB cluster and `postgresql` [systemd](https://en.wikipedia.org/wiki/Systemd) service. DB cluster files are stored in `/var/lib/postgresql/15/main` directory and DB configuration files are stored in `/etc/postgresql/15/main`:
 
 ```
 $ sudo wiltondb-setup
