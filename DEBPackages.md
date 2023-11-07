@@ -5,6 +5,8 @@ DEB packages are provided for Ubuntu 20.04 and later, they are built on [Ubuntu 
 Install WiltonDB on Ubuntu
 --------------------------
 
+Enable PPA and install WiltonDB on a clean Ubuntu 20.04 LTS (Focal Fossa):
+
 ```
 $ lsb_release -a
 [...]
@@ -20,7 +22,7 @@ $ sudo apt install wiltondb
 Create DB cluster and initialize WiltonDB
 -----------------------------------------
 
-`wiltondb-setup` uses [pg_createcluster](https://manpages.ubuntu.com/manpages/trusty/en/man8/pg_createcluster.8.html) script from Ubuntu "postgresql-common" package to create the DB cluster:
+Now we need to create a [database cluster](https://www.postgresql.org/docs/15/creating-cluster.html) and initialize Babelfish extensions there. DEB package includes [wiltondb-setup](https://github.com/wiltondb/wdb_ubuntu_deb/blob/cb6a64f2de3b7ff3c25500aac262861fe3b93597/debian/wiltondb-setup) script to do this. `wiltondb-setup` uses [pg_createcluster](https://manpages.ubuntu.com/manpages/trusty/en/man8/pg_createcluster.8.html) script from Ubuntu "postgresql-common" package to create the DB cluster and `postgresql` [systemd](https://en.wikipedia.org/wiki/Systemd) service. DB cluster is created in `/var/lib/postgresql/15/main` directory:
 
 ```
 $ sudo wiltondb-setup
@@ -53,10 +55,17 @@ initialized, use 'systemctl start postgresql' to start the server
 Connect to WiltonDB
 -------------------
 
-Connect to DB over TDS port 1433 using [go-sqlcmd](https://github.com/microsoft/go-sqlcmd) command-line SQL client:
+Now we can start the `postgresql` service:
 
 ```
 $ sudo systemctl start postgresql
+```
+
+By default it will listen to TDS connections on port `1433` and to PostgreSQL connections on port `5432`.
+
+Lets connect to DB over TDS port 1433 using [go-sqlcmd](https://github.com/microsoft/go-sqlcmd) command-line SQL client:
+
+```
 $ curl -LO https://github.com/microsoft/go-sqlcmd/releases/download/v1.4.0/sqlcmd-v1.4.0-linux-amd64.tar.bz2
 $ tar xjvf sqlcmd-v1.4.0-linux-amd64.tar.bz2
 $ ./sqlcmd -S 127.0.0.1,1433 -U wilton -P wilton
