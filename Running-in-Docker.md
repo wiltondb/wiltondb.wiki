@@ -1,3 +1,8 @@
+**On this page:**
+
+ - [Running WiltonDB with systemd inside a container](#running-wiltondb-with-systemd-inside-a-container)
+ - [Running WiltonDB in a container directly](#running-wiltondb-in-a-container-directly)
+
 WiltonDB [RPM](RPMPackages) and [DEB](DEBPackages) packages are intended to be used with "full" Linux environment - with a separate `postgres` user and `postgresql` service controlled by [systemd](https://en.wikipedia.org/wiki/Systemd). For minimal images running in Docker container it may be easier to use vanilla Babelfish, for example based on [this image](https://github.com/jonathanpotts/docker-babelfishpg).
 
 Still it is possible to run WiltonDB in containers, examples below use [Podman](https://podman.io/) and may need minor modifications to run with Docker.
@@ -58,10 +63,10 @@ PostgreSQL 15.4 (EL 1:15.4.wiltondb3.3_2-2.el8) on x86_64-redhat-linux-gnu (Babe
 (1 row affected)
 ```
 
-Running WiltonDB in container directly
---------------------------------------
+Running WiltonDB in a container directly
+----------------------------------------
 
-It is possible to run WiltonDB in container running `/usr/bin/postgres` directly without systemd. Though `wiltondb-setup` script won't work without systemd, so we need to copy existing DB cluster initialized with `wiltondb-setup` or to create a custom DB cluster with Babelfish (to do so some additional scripting is needed taking [wiltondb-setup](https://github.com/wiltondb/wdb_el_rpm/blob/90f340c2cf55e8eb481f4c35ae01be38b92cc9ee/wiltondb-setup) as a starting point). Here we assume that DB cluster with Babelfish extensions already exists in some directory on a host machine.
+It is possible to run WiltonDB in a container running `/usr/bin/postgres` directly without systemd. Though `wiltondb-setup` script won't work without systemd, so we need to copy existing DB cluster initialized with `wiltondb-setup` or to create a custom DB cluster with Babelfish (to do so some additional scripting is needed taking [wiltondb-setup](https://github.com/wiltondb/wdb_el_rpm/blob/90f340c2cf55e8eb481f4c35ae01be38b92cc9ee/wiltondb-setup) as a starting point). Here we assume that DB cluster with Babelfish extensions already exists in some directory on a host machine.
 
 The following simplistic Dockerfile can be used to build a container with WiltonDB:
 
