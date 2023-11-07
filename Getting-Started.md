@@ -19,4 +19,13 @@ To get started on Windows:
 WiltonDB on Linux
 -----------------
 
+<p>
+  <a href="https://github.com/wiltondb/wiltondb/wiki/DEBPackages"><img src="https://github.com/wiltondb/wiltondb/assets/9497509/bea6fa2f-a009-4909-9621-f995749bc7fd" width="128" /></a>
+  &nbsp;
+  &nbsp;
+  &nbsp;
+  &nbsp;
+  <a href="https://github.com/wiltondb/wiltondb/wiki/RPMPackages"><img src="https://github.com/wiltondb/wiltondb/assets/9497509/405ce032-48eb-47bc-8dae-9d0c45e386e1" width="128" /></a>
+</p>
+
 To get started on Linux, depending on your distribution, see details about [RPM](RPMPackages) or [DEB](DEBPackages) packages and about [running it in Docker container](Running-in-Docker).
