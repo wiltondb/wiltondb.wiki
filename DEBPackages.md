@@ -1,3 +1,9 @@
+**On this page:**
+
+ - [Install WiltonDB on Ubuntu](#install-wiltondb-on-ubuntu)
+ - [Create DB cluster and initialize WiltonDB](#create-db-cluster-and-initialize-wiltondb)
+ - [Connect to WiltonDB](#connect-to-wiltondb)
+
 [WiltonDB](https://wiltondb.com/) packages for Linux are built from exactly the same sources used for Windows MSI installer. These builds in general will behave the same as [vanilla Babelfish](https://github.com/babelfish-for-postgresql/babelfish_extensions). Though they may contain patches backported from later versions of Babelfish.
 
 DEB packages are provided for Ubuntu 20.04 and later, they are built on [Ubuntu Launchpad](https://documentation.ubuntu.com/launchpad/en/latest/) service. [PPA repository](https://launchpad.net/~wiltondb/+archive/ubuntu/wiltondb) contains packages for LTS versions of Ubuntu, 20.04 and later. These packages are based on `postgresql-15` Ubuntu package.
