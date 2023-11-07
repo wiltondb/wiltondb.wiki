@@ -1,3 +1,10 @@
+**On this page:**
+
+ - [Install on EL 7 (CentOS example)](#install-on-el-7-centos-example)
+ - [Install on EL 8, EL 9 or Fedora (Rocky Linux example)](#install-on-el-8-el-9-or-fedora-rocky-linux-example)
+ - [Create DB cluster and initialize WiltonDB](#create-db-cluster-and-initialize-wiltondb)
+ - [Connect to WiltonDB](#connect-to-wiltondb)
+
 [WiltonDB](https://wiltondb.com/) packages for Linux are built from exactly the same sources used for Windows MSI installer. These builds in general will behave the same as [vanilla Babelfish](https://github.com/babelfish-for-postgresql/babelfish_extensions). Though they may contain patches backported from later versions of Babelfish.
 
 RPM packages are provided for EL 7, 8, 9  and Fedora. They are built on [Fedora Copr](https://copr.fedorainfracloud.org/coprs/wiltondb/wiltondb/) build service.
