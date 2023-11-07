@@ -17,6 +17,14 @@ $ sudo apt install software-properties-common
 $ sudo add-apt-repository ppa:wiltondb/wiltondb
 $ sudo apt update
 $ sudo apt install wiltondb
+[...]
+Need to get 22.2 MB of archives.
+After this operation, 122 MB of additional disk space will be used.
+[...]
+Created symlink /etc/systemd/system/multi-user.target.wants/postgresql.service → /lib/systemd/system
+/postgresql.service.
+[...]
+Setting up wiltondb (3.3-2-4-1~focal) ...
 ```
 
 Create DB cluster and initialize WiltonDB
