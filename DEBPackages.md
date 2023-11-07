@@ -67,6 +67,10 @@ Now we can start the `postgresql` service:
 
 ```
 $ sudo systemctl start postgresql
+$ sudo systemctl status postgresql
+● postgresql.service - PostgreSQL RDBMS
+     Loaded: loaded (/lib/systemd/system/postgresql.service; enabled; vendor preset: enabled)
+     Active: active (exited) since Tue 2023-11-07 01:39:48 HST; 2s ago
 ```
 
 By default it will listen to TDS connections on port `1433` and to PostgreSQL connections on port `5432`.
