@@ -75,7 +75,7 @@ $ sudo systemctl status postgresql
 
 By default it will listen to TDS connections on port `1433` and to PostgreSQL connections on port `5432`.
 
-Lets connect to DB over TDS port 1433 using [go-sqlcmd](https://github.com/microsoft/go-sqlcmd) command-line SQL client:
+Lets connect to DB over TDS port `1433` using [go-sqlcmd](https://github.com/microsoft/go-sqlcmd) command-line SQL client:
 
 ```
 $ curl -LO https://github.com/microsoft/go-sqlcmd/releases/download/v1.4.0/sqlcmd-v1.4.0-linux-amd64.tar.bz2
