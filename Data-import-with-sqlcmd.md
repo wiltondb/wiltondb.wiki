@@ -29,7 +29,7 @@ Import data into WiltonDB
 
 We assume that WiltonDB is [installed](Installing-WiltonDB) on the same machine and its [TDS port is changed](Changing-TDS-port-from-1433) to `7433`.
 
-Unlike with schema file, the data SQL file wits size of hundreds of megabytes cannot be easily opened and run from SSMS. Instead we use [sqlcmd](https://learn.microsoft.com/en-us/sql/tools/sqlcmd/sqlcmd-utility?view=sql-server-ver16&tabs=odbc%2Clinux&pivots=cs1-bash) command line utility to import AdventureWorks data into WiltonDB running it like this (note, it may be better to use [SET NOCOUNT OFF](https://learn.microsoft.com/en-us/sql/t-sql/statements/set-nocount-transact-sql?view=sql-server-ver16) option to make output less verbose):
+Unlike with schema file, the data SQL file wits size of hundreds of megabytes cannot be easily opened and run from SSMS. Instead we use [sqlcmd](https://learn.microsoft.com/en-us/sql/tools/sqlcmd/sqlcmd-utility?view=sql-server-ver16&tabs=odbc%2Clinux&pivots=cs1-bash) command line utility to import AdventureWorks data into WiltonDB running it like this (note, it may be better to use [SET NOCOUNT ON](https://learn.microsoft.com/en-us/sql/t-sql/statements/set-nocount-transact-sql?view=sql-server-ver16) option to make output less verbose):
 
 ```
 sqlcmd -S 127.0.0.1,7433 -U wilton -P wilton -d adventureworks2019 -i aw_data.sql > sqlcmd_log.txt 2>&1
