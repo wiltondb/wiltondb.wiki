@@ -45,10 +45,21 @@ WARNING: DB superuser 'wilton' was created with password 'wilton', please change
 Connect to WiltonDB
 -------------------
 
-Connect to DB over TDS port 1433 using [go-sqlcmd](https://github.com/microsoft/go-sqlcmd) command-line SQL client:
+Now we can start the `postgresql` service:
 
 ```
 $ sudo systemctl start postgresql
+$ sudo systemctl status postgresql
+● postgresql.service - PostgreSQL database server
+   Loaded: loaded (/usr/lib/systemd/system/postgresql.service; disabled; vendor preset: disabled)
+   Active: active (running) since Tue 2023-11-07 11:53:52 UTC; 2s ago
+```
+
+By default it will listen to TDS connections on port `1433` and to PostgreSQL connections on port `5432`.
+
+Lets connect to DB over TDS port `1433` using [go-sqlcmd](https://github.com/microsoft/go-sqlcmd) command-line SQL client:
+
+```
 $ curl -LO https://github.com/microsoft/go-sqlcmd/releases/download/v1.4.0/sqlcmd-v1.4.0-linux-amd64.tar.bz2
 $ tar xjvf sqlcmd-v1.4.0-linux-amd64.tar.bz2
 $ ./sqlcmd -S 127.0.0.1,1433 -U wilton -P wilton
