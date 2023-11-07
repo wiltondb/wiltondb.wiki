@@ -22,6 +22,7 @@ Install on EL 8, EL 9 or Fedora (Rocky Linux example)
 ```
 $ cat /etc/redhat-release 
 Rocky Linux release 8.8 (Green Obsidian)
+$ sudo dnf install 'dnf-command(copr)'
 $ sudo dnf copr enable wiltondb/wiltondb
 $ sudo dnf update
 $ sudo dnf install wiltondb
@@ -30,7 +31,7 @@ $ sudo dnf install wiltondb
 Create DB cluster and initialize WiltonDB
 -----------------------------------------
 
-`wiltondb-setup` uses [postgresql-setup](https://github.com/devexp-db/postgresql-setup) script from EL/Fedora "postgresql" RPM package to create a DB cluster:
+Now we need to create a [database cluster](https://www.postgresql.org/docs/15/creating-cluster.html) and initialize Babelfish extensions there. RPM package includes [wiltondb-setup](https://github.com/wiltondb/wdb_el_rpm/blob/90f340c2cf55e8eb481f4c35ae01be38b92cc9ee/wiltondb-setup) to do this. `wiltondb-setup` uses [postgresql-setup](https://github.com/devexp-db/postgresql-setup) script from RHEL/Fedora "postgresql" RPM package to create a DB cluster:
 
 ```
 $ sudo wiltondb-setup
