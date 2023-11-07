@@ -6,7 +6,10 @@
 WiltonDB on Windows
 -------------------
 
-![installer](https://github.com/wiltondb/wiltondb/assets/9497509/c674ac94-e328-422d-9ccc-d3783753097c)
+<p>
+  <a href="https://github.com/wiltondb/wiltondb/wiki/Getting-Started"><img alt="MSI" src="https://github.com/wiltondb/wiltondb/assets/9497509/c674ac94-e328-422d-9ccc-d3783753097c" /></a>
+  <a href="https://github.com/wiltondb/wiltondb/wiki/Using-SSMS-with-WiltonDB"><img alt="SSMS" src="https://github.com/wiltondb/wiltondb/assets/9497509/188062cc-d331-4198-bf15-0bdb4bf37151" height="387" /></a>
+</p>
 
 To get started on Windows:
 
@@ -20,12 +23,12 @@ WiltonDB on Linux
 -----------------
 
 <p>
-  <a href="https://github.com/wiltondb/wiltondb/wiki/DEBPackages"><img src="https://github.com/wiltondb/wiltondb/assets/9497509/bea6fa2f-a009-4909-9621-f995749bc7fd" width="128" /></a>
+  <a href="https://github.com/wiltondb/wiltondb/wiki/DEBPackages"><img alt="DEB" src="https://github.com/wiltondb/wiltondb/assets/9497509/bea6fa2f-a009-4909-9621-f995749bc7fd" width="128" /></a>
   &nbsp;
   &nbsp;
   &nbsp;
   &nbsp;
-  <a href="https://github.com/wiltondb/wiltondb/wiki/RPMPackages"><img src="https://github.com/wiltondb/wiltondb/assets/9497509/405ce032-48eb-47bc-8dae-9d0c45e386e1" width="128" /></a>
+  <a href="https://github.com/wiltondb/wiltondb/wiki/RPMPackages"><img alt="RPM" src="https://github.com/wiltondb/wiltondb/assets/9497509/405ce032-48eb-47bc-8dae-9d0c45e386e1" width="128" /></a>
 </p>
 
 To get started on Linux, depending on your distribution, see details about [RPM](RPMPackages) or [DEB](DEBPackages) packages and about [running it in Docker container](Running-in-Docker).
