@@ -74,4 +74,4 @@ With large databases it may be not practical to export all the data into a singl
 
 Alternatively, the [bcp utility](https://learn.microsoft.com/en-us/sql/tools/bcp-utility?view=sql-server-ver16) can be used to perform export/import in binary format. 
 
-**Next: [Data import with sqlcmd](Data-import-with-bcp)**
+**Next: [Data import with bcp](Data-import-with-bcp)**
