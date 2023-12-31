@@ -8,7 +8,7 @@ WiltonDB on Windows
 
 To get started on Windows:
 
- - Download the latest [MSI installer](https://github.com/wiltondb/wiltondb/releases) (direct download link: [wiltondb3.3_2.4.1.msi](https://github.com/wiltondb/wiltondb/releases/download/3.3-2-4-1/wiltondb3.3_2.4.1.msi)) and [run it](Installing-WiltonDB)
+ - Download the latest [MSI installer](https://github.com/wiltondb/wiltondb/releases) (direct download link: [wiltondb3.3_3.5.1.msi](https://github.com/wiltondb/wiltondb/releases/download/3.3-3-5-1/wiltondb3.3_3.5.1.msi)) and [run it](Installing-WiltonDB)
 
   <a href="https://github.com/wiltondb/wiltondb/wiki/Installing-WiltonDB"><img alt="MSI" src="https://github.com/wiltondb/wiltondb/assets/9497509/c674ac94-e328-422d-9ccc-d3783753097c" /></a>
 
