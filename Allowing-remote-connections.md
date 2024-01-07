@@ -42,6 +42,8 @@ alter user wilton with password 'strong_password_here'
 Allowing remote connections
 ---------------------------
 
+To allow remote connections it is necessary to change `listen_addresses` system parameter to `*` or to a specific IP address. There are multiple ways to [change system parameters](https://www.postgresql.org/docs/15/config-setting.html), this example uses GUI config tool:
+
 Run the WiltonDB Configuration tool using `<install_dir>/bin/wdb_config.exe` path:
 
 ![config_01](https://github.com/wiltondb/wiltondb/assets/9497509/0032aa7e-d155-4530-a977-990437d74b84)
