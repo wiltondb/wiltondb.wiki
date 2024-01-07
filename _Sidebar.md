@@ -18,6 +18,7 @@
 * [**Allowing remote connections**](Allowing-remote-connections)
 * [**Changing DB data directory**](Changing-DB-data-directory)
 * [**Backup and restore**](Backup-and-restore)
+* [**Running inside Windows containers**](Running-inside-Windows-containers)
 </details>
 
 <details>
