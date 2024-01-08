@@ -71,5 +71,4 @@ Run T-SQL scripts:
 
 ```
 & powershell.exe -Command { $env:SQLCMDPASSWORD='wilton'; & "C:\Program Files\SqlCmd\sqlcmd.exe" -S . -U wilton -Q "EXECUTE sp_babelfish_configure 'escape_hatch_nocheck_add_constraint', 'ignore', 'server'" }
-Restart-Service wiltondb3.3
 ```
