@@ -28,7 +28,7 @@ See details about the `multi-db` mode used by WiltonDB in [Babelfish documentati
 Creating new database in SSMS
 -----------------------------
 
-Open a connection to WiltonDB from SSMS and run the following SQL snipped in `master` database:
+Open a connection to WiltonDB from SSMS and run the following SQL snippet in `master` database:
 
 ```
 create database mydb1
