@@ -25,7 +25,7 @@ DB server in this case can be a WiltonDB local server (running either on Windows
 Creating example database
 -------------------------
 
-Open a connection to WiltonDB with `sqlcmd` and run the following SQL snippet in `master` database:
+Open a connection to WiltonDB with [sqlcmd](Using-sqlcmd-on-Linux) and run the following SQL snippet in `master` database:
 
 ```
 $ sqlcmd -S 127.0.0.1,1433 -U wilton -P wilton
