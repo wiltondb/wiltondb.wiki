@@ -56,7 +56,7 @@ This creates two logical T-SQL databases and two tables inside the second create
 Performing backup
 -----------------
 
-To perform the backup the same way as GUI Backup tool we will run `pg_dump` using `--format=directory` (`-F d` in short) option:
+To perform a backup the same way as GUI Backup tool we will run `pg_dump` using `--format=directory` (`-F d` in short) option:
 
 ```
 $ export PGPASSWORD=wilton
