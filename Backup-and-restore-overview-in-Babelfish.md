@@ -46,7 +46,7 @@ We can obtain original definition of this object from `information_schema`:
 select view_definition from information_schema.views where table_name = 'myview1'
 ```
 
-So in theory, using only TDS connection, it is possible to enumerate all DB tables, get colunms description for these tables (to generate DDL definition) and fetch all data from these tables to generate `insert` statements. Such tools exist for MSSQL and some of them may be compatible with WiltonDB.
+So, in theory, using only TDS connection, it is possible to enumerate all DB tables, get colunms description for these tables (to generate DDL definition) and fetch all data from these tables to generate `insert` statements. Such tools exist for MSSQL and some of them may be compatible with WiltonDB.
 
 For example, [DBeaver](https://dbeaver.io/) tool is known to work correctly with WiltonDB (using default MSSQL JDBC drivers), see [DBeaver wiki](https://dbeaver.com/docs/wiki/Data-transfer/#export-data) for details.
 
