@@ -50,7 +50,7 @@ DB connection dialog is displayed:
 
 ![103](https://github.com/wiltondb/wiltondb/assets/9497509/c6e15adf-ec3b-4824-94de-ad0741c85cee)
 
-To perform a backup WiltonDB Backup tool uses `pg_dump` under the hood, that connects to DB using PostgreSQL protocol (default port `5432`). The "Connect DB" field is only necessary for initial connection, all following backup and restore activity uses the  Babelfish physical database (`babelfishpg_tsql.database_name` readonly system property). 
+To perform a backup WiltonDB Backup tool uses `pg_dump` under the hood, that connects to DB using PostgreSQL protocol (default port `5432`). The "Connect DB" field is only necessary for initial connection, all subsequent backup and restore activity uses the  Babelfish physical database (`babelfishpg_tsql.database_name` readonly system property). 
 
 Fill the connect form, test the connection to ensure it is correct and press "Load DB names" button to read the list of names of logical database to choose from for backing up.
 
