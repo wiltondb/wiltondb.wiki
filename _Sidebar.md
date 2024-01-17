@@ -17,7 +17,6 @@
 * [**Changing TDS port from 1433**](Changing-TDS-port-from-1433)
 * [**Allowing remote connections**](Allowing-remote-connections)
 * [**Changing DB data directory**](Changing-DB-data-directory)
-* [**Backup and restore**](Backup-and-restore)
 * [**Running inside Windows containers**](Running-inside-Windows-containers)
 </details>
 
@@ -36,4 +35,12 @@
 * [**Schema import with SSMS**](Schema-import-with-SSMS)
 * [**Data import with sqlcmd**](Data-import-with-sqlcmd)
 * [**Data import with bcp**](Data-import-with-bcp)
+</details>
+
+<details>
+  <summary><b>Backup and restore</b></summary>
+
+* [**Backup-and-restore-overview-in-Babelfish**](Backup-and-restore-overview-in-Babelfish)
+* [**WiltonDB-Backup-GUI-tool**](WiltonDB-Backup-GUI-tool)
+* [**Scripting-backup-and-restore-operations**](Scripting-backup-and-restore-operations)
 </details>
