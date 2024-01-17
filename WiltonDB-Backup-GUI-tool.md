@@ -111,6 +111,6 @@ Please refer to [AWS documentation](https://docs.aws.amazon.com/AmazonRDS/latest
 
 ![114](https://github.com/wiltondb/wiltondb/assets/9497509/354cb118-30f6-4681-b060-2d4bd0f62567)
 
-Backup tool can be used with Babelfish for Aurora the same way it is used with WiltonDB:
+After Babelfish instance is up and running, Backup tool can be used with Aurora the same way it is used with WiltonDB:
 
 ![115](https://github.com/wiltondb/wiltondb/assets/9497509/d6fc8f2d-0476-4a2b-89f2-7fcdcb288506)
