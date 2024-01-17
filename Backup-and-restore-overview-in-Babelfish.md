@@ -92,7 +92,7 @@ This modified `pg_dump` also contains special logic for backing up Babelfish sys
 Restoring DB under different name
 ---------------------------------
 
-One comon scenario we've observed in practice is to restore DB backup under a different DB name. For example to take a `mydb1` backup from a live server and restore it to dev machine under `mydb1_mycustomer1_date1` name along with other versions of the same DB that already exist on dev machine. This scenario works well with MSSQL where DBs can be easily renamed.
+One comon scenario we've observed in practice is to restore DB backup under a different DB name. For example, to take a `mydb1` backup from a live server and restore it to dev machine under `mydb1_mycustomer1_date1` name along with other versions of the same DB that already exist on dev machine. This scenario works well with MSSQL where DBs can be easily renamed.
 
 Unfortunately in Babelfish (as of version `3.3`) logical DBs cannot be renamed. And in Postgres `pg_dump` writes fully qualified names into backup file, including DB schema name that is used to store logical DB name.
 
