@@ -109,4 +109,6 @@ WiltonDB provides a GUI Backup tool that uses `pg_dump`, `pg_restore` utilities 
 
 ![104](https://github.com/wiltondb/wiltondb/assets/9497509/43f25ca7-0de3-43f4-9c2a-cb73a93e1ef8)
 
-See [GUI](#todo) for details.
+See [WiltonDB Backup GUI tool](WiltonDB-Backup-GUI-tool) for details.
+
+See also: [Scripting backup and restore operations](Scripting-backup-and-restore-operations).
