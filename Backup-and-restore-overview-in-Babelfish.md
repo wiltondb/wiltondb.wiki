@@ -34,13 +34,13 @@ SQL-level backups over TDS connection
 
 Babelfish allows to access the same DB data over both Postgres (default port 5432) and TDS (default port 1433) connections. All data can be accessed over TDS connection using ordinary SQL queries. And definition for tables and other DB objects in most cases can be obtained from metadata introspection views ([information_schema views](https://learn.microsoft.com/en-us/sql/relational-databases/system-information-schema-views/system-information-schema-views-transact-sql?view=sql-server-ver16) and others).
 
-For example, if we create a view:
+For example, if we create some DB object:
 
 ```
 create view myview1 as select 42
 ```
 
-We can obtain the original defition of this view from `information_schema`:
+We can obtain original definition of this object from `information_schema`:
 
 ```
 select view_definition from information_schema.views where table_name = 'myview1'
