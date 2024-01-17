@@ -16,7 +16,7 @@ Backing up an RDBMS is an essential task to ensure that data recovery can be per
 
 With [Babelfish](https://babelfishpg.org/) some of its implementation details (multiple T-SQL DBs inside a single PostgreSQL DB, Babelfish metadata caltalogs) make backups less straightforward than with plain Postgres. 
 
-In this article we will talk mostly about "full DB" backups, when DB data is backed up along with DB schema so the whole DB can be restored on another machine. Other kinds of backups can be: partial (only some DB objects), incremental (only changed data, not yet supported in stable Postgres, [coming in Pg17](https://pganalyze.com/blog/5mins-postgres-17-incremental-backups)) ot data only (data export/import).
+In this article we will talk mostly about "full DB" backups, when DB data is backed up along with DB schema so the whole DB can be restored on another machine. Other kinds of backups can be: partial (only some DB objects), incremental (only changed data, not yet supported in stable Postgres, [coming in Pg17](https://pganalyze.com/blog/5mins-postgres-17-incremental-backups)) or data only (data export/import).
 
 File system level backups
 -------------------------
