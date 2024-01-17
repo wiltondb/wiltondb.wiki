@@ -96,7 +96,7 @@ One comon scenario we've observed in practice is to restore DB backup under a di
 
 Unfortunately in Babelfish (as of version `3.3`) logical DBs cannot be renamed. And in Postgres `pg_dump` writes fully qualified names into backup file, including DB schema name that is used to store logical DB name.
 
-To work around this limitation WiltonDB provides [pgdump_toc_rewrite](https://github.com/wiltondb/pgdump_toc_rewrite) library (and a command line tool) that can be used to rewrite logical DB name in backup files. When backup file is being restored into an empty Babelfish instance, server does not have any information about DB name except the name encoded into backup files. `pgdump_toc_rewrite` rewrites DB name in both TOC (table of contents) file and also in backed up data files of Babelfish catalogs.
+To work around this limitation WiltonDB provides [pgdump_toc_rewrite](https://github.com/wiltondb/pgdump_toc_rewrite) library (and a command line tool) that can be used to rewrite logical DB name in backup files. When backup file is being restored into an empty Babelfish instance, server does not have any information about DB name except the name encoded in backup files. `pgdump_toc_rewrite` rewrites DB name in both TOC (table of contents) file and also in backed up data files of Babelfish catalogs.
 
 Besides the catalog table entries, that can be adjusted with `pgdump_toc_rewrite`, Babelfish also requires a number of [DB server roles](https://www.postgresql.org/docs/15/database-roles.html) for every logical DB. These roles are global for the whole DB cluster thus they are not included into `pg_dump` output that is produced for a particular (in our case, always for a Babelfish one) Postgres DB.
 
