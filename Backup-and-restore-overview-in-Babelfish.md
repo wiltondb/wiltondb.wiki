@@ -100,7 +100,7 @@ To work around this limitation WiltonDB provides [pgdump_toc_rewrite](https://gi
 
 Besides the catalog table entries, that can be adjusted with `pgdump_toc_rewrite`, Babelfish also requires a number of [DB server roles](https://www.postgresql.org/docs/15/database-roles.html) for every logical DB. These roles are global for the whole DB cluster thus they are not included into `pg_dump` output that is produced for a particular (in our case, always for a Babelfish one) Postgres DB.
 
-Global roles for a logical DB can be backed up in SQL form using `pg_dumpall` utility and then adjusted as needed befor restore. They also can be created manually, see [tmp3#createglobal](#todo) for details.
+Global roles for a logical DB can be backed up in SQL form using `pg_dumpall` utility and then adjusted as needed befor restore. They also can be created manually, see [Creating server roles for new DB name](Scripting-backup-and-restore-operations#creating-server-roles-for-new-db-name) for details.
 
 GUI Backup tool
 ---------------
