@@ -96,7 +96,7 @@ Lets choose different destination DB name and run the restore:
 ![110](https://github.com/wiltondb/wiltondb/assets/9497509/27abd405-8575-4b82-96e2-abaaf4b7bb92)
 ![111](https://github.com/wiltondb/wiltondb/assets/9497509/4929be45-6c59-4c36-b333-a03e74f0bc0e)
 
-We can check in SSMS that restore DB is available and table data is there:
+We can check in SSMS that restored DB is available and that table data is there:
 
 ![112](https://github.com/wiltondb/wiltondb/assets/9497509/8c47e04e-b420-40ed-ae7b-bed7b9387fe9)
 
