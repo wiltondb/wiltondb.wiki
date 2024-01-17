@@ -40,7 +40,7 @@
 <details>
   <summary><b>Backup and restore</b></summary>
 
-* [**Backup-and-restore-overview-in-Babelfish**](Backup-and-restore-overview-in-Babelfish)
-* [**WiltonDB-Backup-GUI-tool**](WiltonDB-Backup-GUI-tool)
-* [**Scripting-backup-and-restore-operations**](Scripting-backup-and-restore-operations)
+* [**Backup and restore overview in Babelfish**](Backup-and-restore-overview-in-Babelfish)
+* [**WiltonDB Backup GUI tool**](WiltonDB-Backup-GUI-tool)
+* [**Scripting backup and restore operations**](Scripting-backup-and-restore-operations)
 </details>
