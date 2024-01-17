@@ -17,7 +17,7 @@ Modified PostgreSQL version that is used with Babelfish implements additional op
 
 **Note: backed up DB can only be restored to the same major Babelfish version. Thus a backup done from WiltonDB version 3.3 can be restored back to an instance of WiltonDB 3.3 or Babelfish for Aurora PostgreSQL version 3.x.**
 
-Note2: this article is about GUI Windows tool used to perform backups manually. To do this on Linux or to automate backup/restore see [Scripting backup and restore operations](Scripting-backup-and-restore-operations).
+Note 2: this article is about GUI Windows tool used to perform backups manually. To do this on Linux or to automate backup/restore see [Scripting backup and restore operations](Scripting-backup-and-restore-operations).
 
 Create example database in SSMS
 -------------------------------
