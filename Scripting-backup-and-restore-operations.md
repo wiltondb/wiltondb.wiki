@@ -10,7 +10,7 @@
 Scripting on Linux and Windows
 ------------------------------
 
-To perform backup/restore of logical DBs without [GUI Backup tool](todo), it is necessary to use the following command line utilities:
+To perform backup/restore of logical DBs without [GUI Backup tool](WiltonDB-Backup-GUI-tool), it is necessary to use the following command line utilities:
 
  - [pg_dump](https://www.postgresql.org/docs/15/app-pgdump.html)
  - [pgdump_toc_rewrite](https://github.com/wiltondb/pgdump_toc_rewrite)
