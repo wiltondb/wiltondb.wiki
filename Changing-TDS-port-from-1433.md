@@ -41,7 +41,7 @@ In the left top drop-down menu instead of "All Settings" select "Networking Only
 
 ![config_03](https://github.com/wiltondb/wiltondb/assets/9497509/97368417-53df-41f0-951e-8b1c7df9fcd9)
 
-Double-click the `babelfish_tds.port` setting, change the value from `1433` to some other port number (for example: `7433`) and press "Apply change" button:
+Double-click the `babelfishpg_tds.port` setting, change the value from `1433` to some other port number (for example: `7433`) and press "Apply change" button:
 
 ![config_04](https://github.com/wiltondb/wiltondb/assets/9497509/f12e3cc0-21ef-44ec-8328-8ee84d692418)
 
