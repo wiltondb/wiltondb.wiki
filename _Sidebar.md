@@ -18,6 +18,7 @@
 * [**Allowing remote connections**](Allowing-remote-connections)
 * [**Changing DB data directory**](Changing-DB-data-directory)
 * [**Running inside Windows containers**](Running-inside-Windows-containers)
+* [**Running under non‐privileged user**](Running-under-non‐privileged-user)
 </details>
 
 <details>
