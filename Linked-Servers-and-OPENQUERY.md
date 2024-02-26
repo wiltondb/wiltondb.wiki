@@ -4,7 +4,9 @@
  - [Linked Servers overview](#linked-servers-overview)
  - [Registering MSSQL as a Linked Server in WiltonDB](#registering-mssql-as-a-linked-server-in-wiltondb)
  - [Querying Linked Servers](#querying-linked-servers)
- - [Troubleshooting connection problems with FreeTDS config](#troubleshooting-connection-problems-with-freetds-config)
+ - [Specifying connection details in FreeTDS config file](#specifying-connection-details-in-freetds-config-file)
+ - [Connecting to MSSQL using Windows Authentication](#connecting-to-mssql-using-windows-authentication)
+ - [Troubleshooting connection problems with TDSDUMP](#troubleshooting-connection-problems-with-tdsdump)
  - [Registering WiltonDB as a Linked Server in MSSQL](#registering-wiltondb-as-a-linked-server-in-mssql)
 
 Prerequisites
@@ -86,17 +88,17 @@ We also can import data from remote server:
 select * into local_copy_of_remote_sys_tables from mssql_remote.master.sys.tables
 ```
 
-Troubleshooting connection problems with FreeTDS config
--------------------------------------------------------
+Specifying connection details in FreeTDS config file
+----------------------------------------------------
 
 When remote query is run, DB-Library API implementation from FreeTDS is used to connect to MSSQL over TDS protocol. All required libraries from FreeTDS are included with WiltonDB installer and are installed by default.
 
-In example above we specified hostname and port in `@datasrc` argument to `sp_addlinkedsrvlogin`. We can instead specify the FreeTDS `servername` in `@datasrc` parameter.
+In example above we specified hostname and port in `@datasrc` argument to `sp_addlinkedsrvlogin`. We can instead specify the FreeTDS `servername` in `@datasrc` parameter like this: `@datasrc=mssql_express`.
 
 FreeTDS uses [freetds.conf](https://www.freetds.org/userguide/freetdsconf.html) configuration file to register remote servers and other connection details. In `freetds.conf` our remote MSSQL server can be specified the following way:
 
 ```ini
-[mssql_localhost]
+[mssql_express]
 host = localhost
 port = 6433
 ```
@@ -105,11 +107,49 @@ port = 6433
 
 By default FreeTDS tries to read this file on the following paths: `C:\Windows\ServiceProfiles\LocalService\AppData\Roaming\.freetds.conf` and `C:\freetds.conf`. Custom path to `freetds.conf` can be specified using `FREETDSCONF` system environment variable.
 
+Note 1: WiltonDB Windows Service **must be restarted** to re-read environment variables.
+
+Note 2: WiltonDB overwrites `client charset` configuration parameter from default system encoding (like `CP1252`, default in FreeTDS) to `UTF-8`. If it is required to set `client charset` parameter in `freetds.conf` it is necessary to additionally set `WILTONDB_USE_FREETDS_CONF_FOR_LINKED_SERVER_CHARSET` system environment variable that disables overwriting logic.
+
+Connecting to MSSQL using Windows Authentication
+------------------------------------------------
+
+In the example above we've connected to MSSQL from WiltonDB using "SQL Server Authentication" - we've specified MSSQL username and password with [sp_addlinkedsrvlogin](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-addlinkedsrvlogin-transact-sql?view=sql-server-ver16) call.
+
+To use "Windows Authentication" instead of "SQL Server Authentication" and to connect to the MSSQL instance by name we need to add a linked server and specify FreeTDS "servername" as `@datasrc`: 
+
+```sql
+exec sp_addlinkedserver @server='mssql_remote', @provider='SQLNCLI', @datasrc='mssql_express'
+```
+
+Then add "mssql_express" section to [freetds.conf](https://www.freetds.org/userguide/freetdsconf.html):
+
+```ini
+[mssql_express]
+host = DESKTOP-JS80C91
+instance = SQLEXPRESS
+```
+
+And register linked server login without specifying username and password:
+
+```sql
+exec sp_addlinkedsrvlogin @rmtsrvname='mssql_remote', @useself='False', @rmtuser=null
+```
+
+Now running `OPENQUERY` you can something like this in FreeTDS log file (see the next section for logging details):
+
+```
+login.c:999:using SSPI authentication for '' account
+```
+
+Troubleshooting connection problems with TDSDUMP
+------------------------------------------------
+
+FreeTDS supports extensive logging that can be enabled using [TDSDUMP](https://www.freetds.org/userguide/logging.html#TDSDUMP) system environment variable, for example: `TDSDUMP=C:\tmp\freetds_log.txt`.
+
 Note: WiltonDB Windows Service **must be restarted** to re-read environment variables.
 
-To troubleshoot connection problems FreeTDS supports extensive logging that can be enabled using [TDSDUMP](https://www.freetds.org/userguide/logging.html#TDSDUMP) system environment variable. Logging details can be configured using `debug flags` option, see details at the bottom of [main freetds.conf description page](https://www.freetds.org/userguide/freetdsconf.html).
-
-Note: WiltonDB overwrites `client charset` configuration parameter from default system encoding (like `CP1252`, default in FreeTDS) to `UTF-8`. If it is necessary to set `client charset` parameter in `freetds.conf` it is necessary to additionally set `WILTONDB_USE_FREETDS_CONF_FOR_LINKED_SERVER_CHARSET` system environment variable that disables overwriting logic.
+Logging details can be configured using `debug flags` option, see details at the bottom of [main freetds.conf description page](https://www.freetds.org/userguide/freetdsconf.html).
 
 Registering WiltonDB as a Linked Server in MSSQL
 ------------------------------------------------   
@@ -131,11 +171,3 @@ select * from openquery(wiltondb_remote, 'select pg_backend_pid()')
 ```
 
 Instead of using ODBC connection string in `@provstr` parameter it is also possible to specify pre-configured ODBC DSN using `@datasrc` parameter.
-
-
-
-
-
-
-
- 
