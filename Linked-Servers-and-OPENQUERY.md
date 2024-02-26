@@ -142,6 +142,8 @@ Now running `OPENQUERY` you can see something like this in FreeTDS log file (see
 login.c:999:using SSPI authentication for '' account
 ```
 
+FreeTDS will attempt to use Windows Authentication when username is empty (like in the example above) or when username contains `\` backslash character. So, to use a particular domain user, its name can be specified as `@rmtuser=<domain_name>\<user_name>`.
+
 Troubleshooting connection problems with TDSDUMP
 ------------------------------------------------
 
