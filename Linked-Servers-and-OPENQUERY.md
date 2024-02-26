@@ -136,7 +136,7 @@ And register linked server login without specifying username and password:
 exec sp_addlinkedsrvlogin @rmtsrvname='mssql_remote', @useself='False', @rmtuser=null
 ```
 
-Now running `OPENQUERY` you can something like this in FreeTDS log file (see the next section for logging details):
+Now running `OPENQUERY` you can see something like this in FreeTDS log file (see the next section for logging details):
 
 ```
 login.c:999:using SSPI authentication for '' account
