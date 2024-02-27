@@ -44,7 +44,7 @@ insert into mytab1 values('baz')
 
 ![createdb_01](https://github.com/wiltondb/wiltondb/assets/9497509/33c2b8d2-d65a-47cf-bc73-0d0c327c7640)
 
-Refresh the tree on the left and check that `mydb1` database is there and its contents can be browsed (DB browsing with SSMS 19.2+ may require additional steps, see #10 for details):
+Refresh the tree on the left and check that `mydb1` database is there and its contents can be browsed (DB browsing with SSMS 19.2+ may require additional steps, see [#10](https://github.com/wiltondb/wiltondb/issues/10) for details):
 
 ![createdb_02](https://github.com/wiltondb/wiltondb/assets/9497509/28ebad10-9a79-4ce9-8d19-5fc481d297a3)
 
