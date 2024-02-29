@@ -65,9 +65,6 @@ To access the linked server we first need to register login and password for it 
 ```sql
 exec sp_addlinkedsrvlogin @rmtsrvname='mssql_remote', @useself='False', @rmtuser='sa', @rmtpassword='sa'
 ```
-```
-Commands completed successfully.
-```
 
 To remove registered linked servers [sp_droplinkedsrvlogin](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-droplinkedsrvlogin-transact-sql?view=sql-server-ver16) and [sp_dropserver](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-dropserver-transact-sql?view=sql-server-ver16) procedures can be used.
 
@@ -121,9 +118,6 @@ We also can import data from remote server:
 ```sql
 select * into local_copy_of_remote_sys_tables from mssql_remote.master.sys.tables
 ```
-```
-Commands completed successfully.
-```
 
 Specifying connection details in FreeTDS config file
 ----------------------------------------------------
@@ -175,9 +169,6 @@ And register linked server login without specifying username and password:
 ```sql
 exec sp_addlinkedsrvlogin @rmtsrvname='mssql_remote', @useself='False', @rmtuser=null
 ```
-```
-Commands completed successfully.
-```
 
 Now running `OPENQUERY` you can see something like this in FreeTDS log file (see the next section for logging details):
 
@@ -206,14 +197,8 @@ To register our local instance of WiltonDB that runs on port `7433`, make sure t
 ```sql
 exec sp_addlinkedserver @server='wiltondb_remote', @srvproduct='', @provider='MSDASQL', @provstr='DRIVER={ODBC Driver 18 for SQL Server};SERVER=127.0.0.1,7433;TrustServerCertificate=Yes'
 ```
-```
-Commands completed successfully.
-```
 ```sql
 exec sp_addlinkedsrvlogin @rmtsrvname='wiltondb_remote', @useself='False', @locallogin=NULL, @rmtuser='wilton', @rmtpassword='wilton'
-```
-```
-Commands completed successfully.
 ```
 
 Now we can queries against WiltonDB using [OPENQUERY](https://learn.microsoft.com/en-us/sql/t-sql/functions/openquery-transact-sql?view=sql-server-ver16) or four-part naming:
