@@ -30,6 +30,7 @@ Install on EL 8, EL 9 or Fedora (Rocky Linux example)
 ```
 $ cat /etc/redhat-release 
 Rocky Linux release 8.8 (Green Obsidian)
+$ sudo dnf install epel-release
 $ sudo dnf install 'dnf-command(copr)'
 $ sudo dnf copr enable wiltondb/wiltondb
 $ sudo dnf update
