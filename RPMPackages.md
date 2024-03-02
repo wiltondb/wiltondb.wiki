@@ -17,6 +17,7 @@ Install on EL 7 (CentOS example)
 ```
 $ cat /etc/redhat-release
 CentOS Linux release 7.9.2009 (Core)
+$ sudo yum install epel-release
 $ sudo yum install yum-plugin-copr
 $ sudo yum copr enable wiltondb/wiltondb
 $ sudo yum update
