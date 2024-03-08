@@ -235,7 +235,14 @@ On Linux machine where MSSQL runs, install `mssql-server-polybase` package:
 sudo dnf install mssql-server-polybase
 ```
 
-In MSSQL, switch to non-master database to be able to create external tables:
+In MSSQL, enable PolyBase feature:
+
+```tsql
+exec sp_configure @configname = 'polybase enabled', @configvalue = 1
+reconfigure with override
+``` 
+
+Switch to non-master database to be able to create external tables:
 
 ```tsql
 create database polybase_test
