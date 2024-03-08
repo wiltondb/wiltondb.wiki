@@ -7,7 +7,8 @@
  - [Specifying connection details in FreeTDS config file](#specifying-connection-details-in-freetds-config-file)
  - [Connecting to MSSQL using Windows Authentication](#connecting-to-mssql-using-windows-authentication)
  - [Troubleshooting connection problems with TDSDUMP](#troubleshooting-connection-problems-with-tdsdump)
- - [Registering WiltonDB as a Linked Server in MSSQL](#registering-wiltondb-as-a-linked-server-in-mssql)
+ - [Registering WiltonDB as a Linked Server in MSSQL on Windows](#registering-wiltondb-as-a-linked-server-in-mssql-on-windows)
+ - [Using PolyBase to query WiltonDB from MSSQL on Linux](#using-polybase-to-query-wiltondb-from-mssql-on-linux)
 
 Prerequisites
 -------------
@@ -34,13 +35,13 @@ Babelfish uses [tds_fdw](https://github.com/tds-fdw/tds_fdw) [foreign data wrapp
 
 Connect to WiltonDB on port `7433` from SSMS and run the following:
 
-```sql
+```tsql
 exec sp_execute_postgresql 'create extension tds_fdw'
 ```
 
 Now we can use [sp_addlinkedserver](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-addlinkedserver-transact-sql?view=sql-server-ver16) procedure to register MSSQL linked server that runs on port `6433`:
 
-```sql
+```tsql
 exec sp_addlinkedserver @server='mssql_remote', @provider='SQLNCLI', @datasrc='127.0.0.1:6433'
 ```
 ```
@@ -49,7 +50,7 @@ Warning: Using the TDS Foreign data wrapper (tds_fdw) as provider
 
 We can see that linked server was actually added using [sp_linkedservers](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-linkedservers-transact-sql?view=sql-server-ver16) procedure:
 
-```sql
+```tsql
 exec sp_linkedservers
 ```
 ```
@@ -60,7 +61,7 @@ mssql_remote                                                                    
 
 To access the linked server we first need to register login and password for it using [sp_addlinkedsrvlogin](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-addlinkedsrvlogin-transact-sql?view=sql-server-ver16):
 
-```sql
+```tsql
 exec sp_addlinkedsrvlogin @rmtsrvname='mssql_remote', @useself='False', @rmtuser='sa', @rmtpassword='sa'
 ```
 
@@ -71,7 +72,7 @@ Querying Linked Servers
 
 Now we can run SQL queries against linked MSSQL using [OPENQUERY](https://learn.microsoft.com/en-us/sql/t-sql/functions/openquery-transact-sql?view=sql-server-ver16):
 
-```sql
+```tsql
 select * from openquery(mssql_remote, 'select @@version')
 ```
 ```
@@ -84,7 +85,7 @@ Microsoft SQL Server 2022 (RTM) - 16.0.1000.6 (X64)
 
 We can also query remote tables using four-part naming: `[linked_server].[database].[schema].[table]`:
 
-```sql
+```tsql
 select * from mssql_remote.master.sys.tables
 ```
 ```
@@ -99,7 +100,7 @@ spt_monitor                                                                     
 
 With four-part naming remote tables can also be used in joins. For example, something like this can be used to list tables with the same name that exist on both local and remote servers using [sys.tables catalog](https://learn.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-tables-transact-sql?view=sql-server-ver16):
 
-```sql
+```tsql
 select localtb.name as localtb_name, remotetb.name as remotetb_name
 from sys.tables as localtb
 left join mssql_remote.master.sys.tables as remotetb
@@ -113,7 +114,7 @@ local_copy_of_remote_sys_tables                                                 
 
 We also can import data from remote server:
 
-```sql
+```tsql
 select * into local_copy_of_remote_sys_tables from mssql_remote.master.sys.tables
 ```
 
@@ -147,7 +148,7 @@ In the example above we've connected to MSSQL from WiltonDB using "SQL Server Au
 
 To use "Windows Authentication" instead of "SQL Server Authentication" and to connect to the MSSQL instance by name we need to add a linked server and specify FreeTDS "servername" as `@datasrc`: 
 
-```sql
+```tsql
 exec sp_addlinkedserver @server='mssql_remote', @provider='SQLNCLI', @datasrc='mssql_express'
 ```
 ```
@@ -164,7 +165,7 @@ instance = SQLEXPRESS
 
 And register linked server login without specifying username and password:
 
-```sql
+```tsql
 exec sp_addlinkedsrvlogin @rmtsrvname='mssql_remote', @useself='False', @rmtuser=null
 ```
 
@@ -185,23 +186,23 @@ Note: WiltonDB Windows Service **must be restarted** to re-read environment vari
 
 Logging details can be configured using `debug flags` option, see details at the bottom of [main freetds.conf description page](https://www.freetds.org/userguide/freetdsconf.html).
 
-Registering WiltonDB as a Linked Server in MSSQL
-------------------------------------------------   
+Registering WiltonDB as a Linked Server in MSSQL on Windows
+-----------------------------------------------------------   
 
-Instance of Babelfish can be registered as an ODBC linked server in MSSQL. This can be done using [sp_addlinkedserver](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-addlinkedserver-transact-sql?view=sql-server-ver16) procedure, **registering in SSMS GUI with Object Explorer is NOT supported.**
+Instance of Babelfish can be registered as an ODBC linked server in MSSQL running on Windows. This can be done using [sp_addlinkedserver](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-addlinkedserver-transact-sql?view=sql-server-ver16) procedure, **registering in SSMS GUI with Object Explorer is NOT supported.**
 
 To register our local instance of WiltonDB that runs on port `7433`, make sure that [Microsoft ODBC driver 18](https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server?view=sql-server-ver16) is installed, connect to local MSSQL (on port `6433`) from SSMS and run the following:
 
-```sql
+```tsql
 exec sp_addlinkedserver @server='wiltondb_remote', @srvproduct='', @provider='MSDASQL', @provstr='DRIVER={ODBC Driver 18 for SQL Server};SERVER=127.0.0.1,7433;TrustServerCertificate=Yes'
 ```
-```sql
+```tsql
 exec sp_addlinkedsrvlogin @rmtsrvname='wiltondb_remote', @useself='False', @locallogin=NULL, @rmtuser='wilton', @rmtpassword='wilton'
 ```
 
 Now we can queries against WiltonDB using [OPENQUERY](https://learn.microsoft.com/en-us/sql/t-sql/functions/openquery-transact-sql?view=sql-server-ver16) or four-part naming:
 
-```sql
+```tsql
 select * from openquery(wiltondb_remote, 'select pg_backend_pid()')
 ```
 ```
@@ -211,3 +212,86 @@ pg_backend_pid
 ```
 
 Instead of using ODBC connection string in `@provstr` parameter it is also possible to specify pre-configured ODBC DSN using `@datasrc` parameter.
+
+Using PolyBase to query WiltonDB from MSSQL on Linux
+----------------------------------------------------
+
+`MSDASQL` provider can only be used with MSSQL when it runs on Windows. With MSSQL on Linux "Linked servers to data sources other than SQL Server" are NOT supported (see [Unsupported Features](https://learn.microsoft.com/en-us/sql/linux/sql-server-linux-editions-and-components-2022?view=sql-server-ver16#unsupported-features-and-services) for details). 
+
+It is still possible to query a Babelfish instance using [PolyBase feature](https://learn.microsoft.com/en-us/sql/relational-databases/polybase/polybase-guide?view=sql-server-ver16). Assuming MSSQL runs on EL8 and remote WiltonDB is accessible from it on `192.168.122.1:7433`:
+
+Connect to WiltonDB from SSMS and create the following test table:
+
+```tsql
+create table tab1 (id1 int, val1 nvarchar(100))
+
+insert into tab1 values (41, 'foo')
+insert into tab1 values (42, 'bar')
+```
+
+On Linux machine where MSSQL runs, install `mssql-server-polybase` package:
+
+```
+sudo dnf install mssql-server-polybase
+```
+
+In MSSQL, switch to non-master database to be able to create external tables:
+
+```tsql
+create database polybase_test
+use polybase_test
+```
+
+Setup the master key:
+
+```tsql
+create master key encryption by password = 'P@ssword2'
+alter master key add encryption by service master key
+
+select name, create_date, modify_date from sys.symmetric_keys
+```
+```
+name                                                                                                                             create_date             modify_date
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------- -----------------------
+##MS_DatabaseMasterKey##                                                                                                         2024-03-08 18:43:23.370 2024-03-08 20:29:19.550
+```
+
+Create credentials to use for WiltonDB login:
+
+```tsql
+create database scoped credential wilton_creds with identity = 'wilton', secret = 'wilton'
+```
+
+Create WiltonDB data source:
+
+```tsql
+create external data source wilton_remote with (
+    location = 'sqlserver://192.168.122.1:7433',
+    pushdown = on,
+    credential = wilton_creds
+)
+```
+
+Create external table with the same columns we've used to create `tab1` in WiltonDB:
+
+```tsql
+create external table wilton_tab1 (
+    id1 int,
+    val1 nvarchar(100) collate SQL_Latin1_General_CP1_CI_AS
+) with (
+    location = 'master.dbo.tab1',
+    data_source = wilton_remote
+)
+```
+
+Now we can query the remote table:
+
+```tsql
+select * from wilton_tab1
+```
+```
+id1         val1
+----------- ----------------------------------------------------------------------------------------------------
+41          foo
+42          bar
+```
