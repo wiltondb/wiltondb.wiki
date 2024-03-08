@@ -1,1 +1,1 @@
-See an error or have a question: [open an issue](https://github.com/wiltondb/wiltondb/issues) or ask in [Discord chat](https://discord.gg/KpGZRmZ7).
+See an error or have a question: [open an issue](https://github.com/wiltondb/wiltondb/issues) or ask in [Discord chat](https://discord.gg/aHQGRz6992).
