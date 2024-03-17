@@ -4,12 +4,16 @@
 
 This wiki tries to cover topics specific to running Babelfish on Windows (like WiltonDB Windows service setup) and using its RPM and DEB packages on Linux.
 
-In general, everything from community Babelfish documentation:
+The following additional documentation sources can be useful:
 
- - [docs on Babelfish web site](https://babelfishpg.org/docs)
  - [Babelfish GitHub wiki](https://github.com/babelfish-for-postgresql/babelfish-for-postgresql/wiki)
+ - [Documentation on Babelfish web site](https://babelfishpg.org/docs)
+ - [AWS documentation for Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html)
+ - [PostgreSQL documentation](https://www.postgresql.org/docs/15/index.html)
 
-applies to WiltonDB. Besides that, everything from [PostgreSQL documentation](https://www.postgresql.org/docs/15/index.html) also applies when using WiltonDB over PostgreSQL connection (default port `5432`).
+Note 1: parts of AWS documentation that are specific to Aurora or other AWS services do not apply to WiltonDB.
+
+Note 2: PostgreSQL documentation is applicable to WiltonDB server maintenance and DB connections over PostgreSQL protocol (default port `5432`).
 
 **Next: [Get Started with WiltonDB](Getting-Started)**
 
