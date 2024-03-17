@@ -1,10 +1,3 @@
-
-![03](https://github.com/wiltondb/wiltondb/assets/)
-
-
-
-
-
 **On this page:**
 
  - [WiltonDB on Windows](#wiltondb-on-windows)
