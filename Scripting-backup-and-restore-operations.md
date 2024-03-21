@@ -98,7 +98,7 @@ Lets use [pgdump_toc_rewrite utility](https://github.com/wiltondb/pgdump_toc_rew
 Get the portable Linux binary from GitHub:
 
 ```
-$ curl -LO https://github.com/wiltondb/pgdump_toc_rewrite/releases/download/1.0.1/pgdump_toc_rewrite
+$ curl -LO https://github.com/wiltondb/pgdump_toc_rewrite/releases/download/1.0.2/pgdump_toc_rewrite
 $ chmod 755 pgdump_toc_rewrite
 $ ./pgdump_toc_rewrite -h
 Changes Babelfish logical DB name in pg_dump files
