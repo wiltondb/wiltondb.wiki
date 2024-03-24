@@ -15,6 +15,8 @@ Modified PostgreSQL version that is used with Babelfish implements additional op
 
 [WiltonDB Backup tool](https://github.com/wiltondb/wdb_backup) uses these modified `pg_dump` and `pg_restore` utilities under the hood, they are included with the Backup Tool distribution.
 
+Backup tool requires [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) to be installed (direct download link: [VC_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe)).
+
 **Note: backed up DB can only be restored to the same major Babelfish version. Thus a backup done from WiltonDB version 3.3 can be restored back to an instance of WiltonDB 3.3 or Babelfish for Aurora PostgreSQL version 3.x.**
 
 Note 2: this article is about GUI Windows tool used to perform backups manually. To do this on Linux or to automate backup/restore see [Scripting backup and restore operations](Scripting-backup-and-restore-operations).
