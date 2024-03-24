@@ -13,7 +13,7 @@ With PostgreSQL [pg_dump](https://www.postgresql.org/docs/15/app-pgdump.html) ut
 
 Modified PostgreSQL version that is used with Babelfish implements additional option [--bbf-database-name](https://github.com/babelfish-for-postgresql/postgresql_modified_for_babelfish/commit/6440423e372b08e812036344a4fa904557c9b49f) that allows to back up one single selected logical DB.
 
-[WiltonDB Backup tool](https://github.com/wiltondb/wdb_backup) uses these modified `pg_dump` and `pg_restore` utilities under the hood, they are included with the Backup Tool distribution.
+[WiltonDB Backup tool](https://github.com/wiltondb/wdb_backup) uses these modified `pg_dump` and `pg_restore` utilities under the hood, they are included with the distribution.
 
 Backup tool requires [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) to be installed (direct download link: [VC_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe)).
 
