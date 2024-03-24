@@ -21,6 +21,8 @@ GUI Data Transfer tool overview
 
 [WiltonDB Data Transfer Tool](https://github.com/wiltondb/wdb_transfer) is a user-friendly GUI wrapper for `bcp`. It does not intend to be a comprehensive wrapper, its primary usage is to transfer data from MSSQL to WiltonDB. It effectively covers one narrow use case of `bcp` functionality, when all records from specified tables are exported in binary (native) format and can be imported into destination tables with the same name.
 
+Data Transfer Tool requires [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) to be installed (direct download link: [VC_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe)).
+
 **Note: this GUI tool requires `bcp` utility (and the ODBC Driver `bcp` depends on) to be installed and added to PATH system environment variable.**
 
 Export data from MSSQL
