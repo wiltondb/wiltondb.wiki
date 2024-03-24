@@ -85,7 +85,7 @@ Babelfish stores all its data in a single "physical" Postgres DB, it is named `w
 Babelfish-flavoured pg_dump
 ---------------------------
 
-Babelfish includes a modified version of `pg_dump` that supports [--bbf-database-name](https://github.com/babelfish-for-postgresql/postgresql_modified_for_babelfish/commit/6440423e372b08e812036344a4fa904557c9b49f) option that allows to specify a name of a logical DB.
+Babelfish includes a [modified version](https://github.com/babelfish-for-postgresql/babelfish-for-postgresql/wiki/Babelfish-dump-and-restore) of `pg_dump` that supports [--bbf-database-name](https://github.com/babelfish-for-postgresql/postgresql_modified_for_babelfish/commit/6440423e372b08e812036344a4fa904557c9b49f) option that allows to specify a name of a logical DB.
 
 This modified `pg_dump` also contains special logic for backing up Babelfish system catalogs that store metadata for T-SQL objects:
 
