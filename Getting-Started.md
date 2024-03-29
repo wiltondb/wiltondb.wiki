@@ -21,6 +21,10 @@ To get started on Windows:
   <a href="https://github.com/wiltondb/wiltondb/wiki/Changing-TDS-port-from-1433"><img alt="SSMS" src="https://github.com/wiltondb/wiltondb/assets/9497509/7bc9414b-6649-4888-a590-927494a575c2" /></a>
 
  - [Import DB schema](Schema-import-with-SSMS) of your application from MSSQL
+ - Use [Data Transfer GUI tool](WiltonDB-Data-Transfer-GUI-tool) or set up [Linked Servers and OPENQUERY](Linked-Servers-and-OPENQUERY) to transfer the data from MSSQL
+
+  <a href="https://github.com/wiltondb/wiltondb/wiki/WiltonDB-Data-Transfer-GUI-tool"><img alt="SSMS" src="https://github.com/wiltondb/wiltondb/assets/9497509/b0bb1a43-ea2e-4acb-b895-cedd6cf30392" /></a>
+
  - If you encounter a problem, or have feedback, let us know by [opening an issue](https://github.com/wiltondb/wiltondb/issues)
 
 WiltonDB on Linux
