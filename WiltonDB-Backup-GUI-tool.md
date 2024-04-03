@@ -11,7 +11,7 @@ GUI Backup tool overview
 
 In PostgreSQL, [pg_dump](https://www.postgresql.org/docs/15/app-pgdump.html) utility is used to back up a single database into a file (or a set of files). In Babelfish, when [multi-db](https://babelfishpg.org/docs/installation/single-multiple/) mode is enabled, then multiple "logical" T-SQL databases live inside a single "physical" PostgreSQL database.
 
-Modified PostgreSQL version that is used with Babelfish implements additional option [--bbf-database-name](https://github.com/babelfish-for-postgresql/postgresql_modified_for_babelfish/commit/6440423e372b08e812036344a4fa904557c9b49f) that allows to back up one single selected logical DB.
+Modified PostgreSQL version (that is used in Babelfish) implements additional option [--bbf-database-name](https://github.com/babelfish-for-postgresql/postgresql_modified_for_babelfish/commit/6440423e372b08e812036344a4fa904557c9b49f) that allows to back up one single selected logical DB.
 
 [WiltonDB Backup tool](https://github.com/wiltondb/wdb_backup) uses these modified `pg_dump` and `pg_restore` utilities under the hood, they are included with the distribution.
 
