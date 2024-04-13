@@ -114,7 +114,7 @@ on scm.pid = sa.pid
 where sa.datname is not null
 and sa.application_name not like 'DBeaver%'
 and sa.application_name not like 'pgAdmin%'
-and sa.application_name not like 'Microsoft SQL Server Management Studio%'
+and sa.application_name not like 'Microsoft SQL Server Management%'
 ```
 
 When setting the chart options, note, that `Fetch type` must be set to `rows`, NOT to `columns`:
