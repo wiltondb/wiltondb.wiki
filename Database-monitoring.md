@@ -76,19 +76,19 @@ select
 		where state='active'
 		and sa.application_name not like 'DBeaver%'
 		and sa.application_name not like 'pgAdmin%'
-		and sa.application_name not like 'Microsoft SQL Server Management Studio%'),
+		and sa.application_name not like 'Microsoft SQL Server Management%'),
     (select count(*) AS "Idle"
 		from pg_catalog.pg_stat_activity sa
 		where state='idle'
 		and sa.application_name not like 'DBeaver%'
 		and sa.application_name not like 'pgAdmin%'
-		and sa.application_name not like 'Microsoft SQL Server Management Studio%'),
+		and sa.application_name not like 'Microsoft SQL Server Management%'),
     (select count(*) as "Total"
 		from pg_catalog.pg_stat_activity sa
 		where state is not null
 		and sa.application_name not like 'DBeaver%'
 		and sa.application_name not like 'pgAdmin%'
-		and sa.application_name not like 'Microsoft SQL Server Management Studio%')
+		and sa.application_name not like 'Microsoft SQL Server Management%')
 ```
 
 ![02](https://github.com/wiltondb/wiltondb/assets/9497509/536d7aab-30b5-4102-ad81-5caf5c4d3912)
