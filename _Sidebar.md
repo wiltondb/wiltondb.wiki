@@ -47,3 +47,9 @@
 * [**WiltonDB Backup GUI tool**](WiltonDB-Backup-GUI-tool)
 * [**Scripting backup and restore operations**](Scripting-backup-and-restore-operations)
 </details>
+
+<details>
+  <summary><b>Using WiltonDB</b></summary>
+
+* [**Database-monitoring**](Database-monitoring)
+</details>
