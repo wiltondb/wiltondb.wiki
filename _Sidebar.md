@@ -51,5 +51,5 @@
 <details>
   <summary><b>Using WiltonDB</b></summary>
 
-* [**Database-monitoring**](Database-monitoring)
+* [**Database monitoring**](Database-monitoring)
 </details>
