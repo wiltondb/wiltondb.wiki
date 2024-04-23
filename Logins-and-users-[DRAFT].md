@@ -34,6 +34,7 @@ Babelfish "Login" corresponds directly to PostgreSQL "User". The same name and p
 Existing logins can be listed with the following query:
 
 ```tsql
+todo: sys.syslogins
 select usename, usecreatedb, usesuper from pg_user
 ```
 
