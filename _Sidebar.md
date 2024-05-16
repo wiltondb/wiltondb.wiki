@@ -52,4 +52,5 @@
   <summary><b>Using WiltonDB</b></summary>
 
 * [**Database monitoring**](Database-monitoring)
+* [**Logins and users**](Logins-and-users)
 </details>
