@@ -31,11 +31,14 @@ Babelfish supports the notion of "Logins" and "Users" from MSSQL.
 
 Babelfish "Login" corresponds directly to PostgreSQL "User". The same name and password are used to connect on both TDS (default port 1433) and PostgreSQL (default 5432) ports.
 
-Existing logins can be listed with the following query:
+Existing logins can be listed by querying [pg_user](https://www.postgresql.org/docs/15/view-pg-user.html) Postgres system view or one of MSSQL-specific system views - [sys.syslogins](https://learn.microsoft.com/en-us/sql/relational-databases/system-compatibility-views/sys-syslogins-transact-sql?view=sql-server-ver16) or [sys.server_principals](https://learn.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-server-principals-transact-sql?view=sql-server-ver16&tabs=sql):
 
 ```tsql
-todo: sys.syslogins
 select usename, usecreatedb, usesuper from pg_user
+
+select * from sys.syslogins
+
+select * from sys.server_principals
 ```
 
 "User" is an entity created inside a particular logical DB. Login can be mapped to one or more users. User can be granted permissions to access particular DB objects (tables, functions etc).
