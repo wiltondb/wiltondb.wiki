@@ -19,6 +19,7 @@ $ podman exec -it rocky8 bash
 # cat /etc/redhat-release
 Rocky Linux release 8.8 (Green Obsidian)
 # dnf update
+# dnf install epel-release
 # dnf install 'dnf-command(copr)'
 # dnf copr enable wiltondb/wiltondb
 # dnf update
@@ -73,6 +74,7 @@ The following simplistic Dockerfile can be used to build a container with Wilton
 ```
 FROM rockylinux:8
 RUN dnf update -y && \
+    dnf install epel-release && \
     dnf install 'dnf-command(copr)' -y && \
     dnf copr enable wiltondb/wiltondb -y && \
     dnf update -y && \
