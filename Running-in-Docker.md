@@ -74,7 +74,7 @@ The following simplistic Dockerfile can be used to build a container with Wilton
 ```
 FROM rockylinux:8
 RUN dnf update -y && \
-    dnf install epel-release && \
+    dnf install epel-release -y && \
     dnf install 'dnf-command(copr)' -y && \
     dnf copr enable wiltondb/wiltondb -y && \
     dnf update -y && \
