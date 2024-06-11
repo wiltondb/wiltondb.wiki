@@ -3,6 +3,7 @@
  - [Prerequisites](#prerequisites)
  - [GUI Data Transfer tool overview](#gui-data-transfer-tool-overview)
  - [Export data from MSSQL](#export-data-from-mssql)
+ - [Use Windows Authentication with MSSQL](#use-windows-authentication-with-mssql)
  - [Import data into WiltonDB](#import-data-into-wiltondb)
 
 Prerequisites
@@ -48,6 +49,21 @@ Export file is a ZIP archive that contains compressed binary records and a [form
 ![05](https://github.com/wiltondb/wiltondb/assets/9497509/06d0ff1d-e94c-41ee-956f-9c51ff8e14da)
 
 Note: the number of rows displayed for each table is an **estimated** number obtained from DB system catalogs. Getting actual number of rows from many tables is a relatively expensive operation. This **estimated number may be wildly different from the actual number**. When export is done from WiltonDB, the following [PostgreSQL-specific notes](https://wiki.postgresql.org/wiki/Count_estimate) are applicable. 
+
+Use Windows Authentication with MSSQL
+-------------------------------------
+
+[Windows Authentication](https://learn.microsoft.com/en-us/sql/relational-databases/security/choose-an-authentication-mode?view=sql-server-ver16#connecting-through-windows-authentication) can be used instead of login/password one when performing export from MSSQL. To use it enable "Use Windows Authentication" checkbox and specify the MSSQL instance name to connect to:
+
+![01](https://github.com/wiltondb/wiltondb/assets/9497509/b1de0f3b-a1a9-4ff1-b958-147e5338039e)
+
+Note, that for Windows Authentication to work it may be necessary to specify the "hostname" not as an IP address, but as a Windows machine name. Otherwise connection check and database names load may pass, but `bcp.exe` invocation may fail with "Cannot generate SSPI context" error.
+
+Also, when Windows Authentication is enabled, [SQL Server Browser service](https://learn.microsoft.com/en-us/sql/tools/configuration-manager/sql-server-browser-service?view=sql-server-ver16) is used to fetch the actual TCP port to connect to specified MSSQL instance. Make sure that **SQL Server Browser service is enabled**.
+
+[-T flag](https://learn.microsoft.com/en-us/sql/tools/bcp-utility?view=sql-server-ver16#-t) is used when `bcp.exe` is run with Windows Authentication enabled.
+
+Windows Authentication is **NOT supported with WiltonDB**.
 
 Import data into WiltonDB
 -------------------------
