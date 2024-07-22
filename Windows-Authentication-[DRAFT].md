@@ -45,7 +45,7 @@ TCP port discovery and SQLBrowser service
 When TCP protocol is used to connect to MSSQL, the client application needs to obtain the TCP port to open the connection to. MSSQL client libraries/applications allow to specify an "instance name" (like "SQLEXPRESS") instead of an actual TCP port, for example:
 
 ```
-sqlcmd -S tcp:DESKTOP-JS80C9O\SQLEXPRESS [...]
+sqlcmd -S tcp:DESKTOP-JS80C9O\SQLEXPRESS ...
 ```
 
 In this case client library queries the [SQL Browser servive](https://learn.microsoft.com/en-us/sql/tools/configuration-manager/sql-server-browser-service?view=sql-server-ver16) using [SQL Server Resolution Protocol](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-wpo/c67adffd-2740-435d-bda7-dc66fb13f1b7) (SSRP) - sending a message to UDP port `1434` and receiving the list of active MSSQL instance names and their corresponding TCP ports.
@@ -53,7 +53,7 @@ In this case client library queries the [SQL Browser servive](https://learn.micr
 WiltonDB does not have a notion of "instance name" and does not support TCP port resolving with SSRP protocol. If non-default (not `1433`) TCP port is used, it must be explicitly specified using `hostname,port` syntax, for example:
 
 ```
-sqlcmd -S tcp:DESKTOP-JS80C9O,1433
+sqlcmd -S tcp:DESKTOP-JS80C9O,1433 ...
 ```
 
 GSS and SSPI in Postgres
