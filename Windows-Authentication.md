@@ -1,18 +1,13 @@
 **On this page:**
 
- - [Prerequisites](#prerequisites)
- - [Password storing problem](#)
- - [Windows Authentication overview](#)
- - [TCP port discovery and SQLBrowser service](#)
- - [GSS and SSPI in Postgres](#)
- - [Mapping between OS and DB logins](#)
- - [Setting up Windows Authentication in WiltonDB](#)
- - [User logins audit](#)
- - [Windows Authentication connections from other clients](#)
-
-
-Prerequisites
--------------
+ - [Password storing problem](#password-storing-problem)
+ - [Windows Authentication overview](#windows-authentication-overview)
+ - [TCP port discovery and SQLBrowser service](#tcp-port-discovery-and-sqlbrowser-service)
+ - [GSS and SSPI in Postgres](#gssapi-and-sspi-in-postgres)
+ - [Mapping between OS and DB logins](#mapping-between-os-and-db-logins)
+ - [Setting up Windows Authentication in WiltonDB](#setting-up-windows-authentication-in-wiltondb)
+ - [User logins audit](#user-sessions-audit)
+ - [Windows Authentication connections from other clients](#windows-authentication-connections-from-other-clients)
 
 Password storing problem
 ------------------------
