@@ -17,9 +17,9 @@ Prerequisites
 Password storing problem
 ------------------------
 
-Storing DB password in config files may be problematic from the security point of view. Especially when a desktop client application is used. Common scenario is when user should be able to login to DB from their workstation, but must not be able to copy and share DB password. At the same time, desktop app process running under this user credentials must be able to read the password and represent it in memory in plain-text form. This creates a security problem that is hard to solve.
+Storing DB password in config files may be problematic from the security point of view. Especially when a desktop "thick" client application is used. Common scenario is when user should be able to login to DB from their workstation, but must not be able to copy and share DB password. At the same time, desktop app process running under this user credentials must be able to read the password and represent it in memory in plain-text form. This creates a security problem that is hard to solve.
 
-Some of the ways to work around this problem:
+There are ways to work around this problem, for example:
 
  1. do not store the password at all - prompt interactive user to provide the DB password; this approach has an overhead of creating/managing DB logins for each user
  2. store password in config file in encrypted form; how to handle the encryption key depends on actual security requirements - it can vary from "the encryption key is embedded in app sources" to "store encryption key on a hardware USB token"; also password can be stored per-user with user-specific (prompted or derived) encryption key.
@@ -29,18 +29,32 @@ Usually such workarounds are either insecure or create additional friction with 
 Windows Authentication overview
 -------------------------------
 
-Single Sign-On allows to solve the problem properly. In this case the user is assumed to be already logged into OS account (using OS password or some other security means). And when desktop application (running under this user credentials) performs login to DB, some networking authentication protocol and OS facilities are used by DB server to verify user credentials (perform authentication) and get user permissions (perform authorization).
+Single Sign-On allows to solve the "password storing" problem properly. In this case the user is assumed to be already logged into their OS account (using OS password or some other security means). And when desktop application (running under this user credentials) performs login to DB, some networking authentication protocol and OS facilities are used by DB server to verify user credentials (perform authentication) and determine user permissions (perform authorization).
 
-In MSSQL Windows Integrated Authentication is the form of SIngle Sign-On when Kerberos or NTLM protocol and LSA memory access facilities are used by MSSQL instance to verify user credentials and log then in under DB account with appropriate permissions.
+In MSSQL Windows Integrated Authentication is the form of SIngle Sign-On when [Kerberos](https://en.wikipedia.org/wiki/Kerberos_(protocol)) or [NTLM](https://en.wikipedia.org/wiki/NTLM) protocols and [LSA](https://learn.microsoft.com/en-us/windows/win32/secauthn/lsa-authentication) memory access facilities are used by MSSQL instance to verify user credentials and log them in under DB account with appropriate permissions.
 
-Excluding the cloud specifics (Entra ID etc), there are 2 main ways Windows Integrated Authentication can operate. 
+Excluding the cloud specifics (Entra ID etc), there are 2 main ways Windows Integrated Authentication can operate: standalone or driven by Active Directory.
 
-When user's workstation is a standalone machine that is not controlled from Active Directory, then NTLM protocol is used. Client application requests a "security context" from OS ands sends its details to server. Server verifies the security conte, generates a "challenge" message and sends it back to client. Based on this challenge, client generates "response" message that includes OS user password/secret hash and sends it back to server to complete authentication.
+When user's workstation is a standalone machine that is not controlled from Active Directory, then NTLM protocol is used. Client application requests a "security context" from OS ans sends its details to server. Server verifies the security context, generates a "challenge" message and sends it back to client. Based on this challenge, client generates a "response" message that includes OS user password (secret) hash and sends it back to server to complete authentication.
 
 In Active Directory environment either NTLM or Kerberos protocol can be used. In general the login process is similar (Kerberos specifics lie outside of the scope of this article), just the information about user credentials/permissions comes from Active Directory.
 
 TCP port discovery and SQLBrowser service
 -----------------------------------------
+
+When TCP protocol is used to connect to MSSQL, the client application needs to obtain the TCP port to open the connection to. MSSQL client libraries/applications allow to specify an "instance name" (like "SQLEXPRESS") instead of an actual TCP port, for example:
+
+```
+sqlcmd -S tcp:DESKTOP-JS80C9O\SQLEXPRESS [...]
+```
+
+In this case client library queries the [SQL Browser servive](https://learn.microsoft.com/en-us/sql/tools/configuration-manager/sql-server-browser-service?view=sql-server-ver16) using [SQL Server Resolution Protocol](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-wpo/c67adffd-2740-435d-bda7-dc66fb13f1b7) (SSRP) - sending a message to UDP port `1434` and receiving the list of active MSSQL instance names and their corresponding TCP ports.
+
+WiltonDB does not have a notion of "instance name" and does not support TCP port resolving with SSRP protocol. If non-default (not `1433`) TCP port is used, it must be explicitly specified using `hostname,port` syntax, for example:
+
+```
+sqlcmd -S tcp:DESKTOP-JS80C9O,1433
+```
 
 GSS and SSPI in Postgres
 ------------------------
