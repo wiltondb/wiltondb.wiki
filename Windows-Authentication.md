@@ -56,11 +56,21 @@ WiltonDB does not have a notion of "instance name" and does not support TCP port
 sqlcmd -S tcp:DESKTOP-JS80C9O,1433 ...
 ```
 
-GSS and SSPI in Postgres
-------------------------
+GSSAPI and SSPI in Postgres
+---------------------------
+
+[GSSAPI](https://en.wikipedia.org/wiki/Generic_Security_Services_Application_Program_Interface) is an industry-standard protocol for secure authentication defined in [RFC 2743](https://datatracker.ietf.org/doc/html/rfc2743). Postgres supports DB authentication with GSSAPI using [MIT Kerberos protocol implementation](https://www.postgresql.org/docs/15/gssapi-auth.html). Postgres can use MIT Kerberos along with Windows Integrated authentication when logins are coming from Active Directory environment. But usually it is only used when Postgres instance runs on non-Windows platform.
+
+For its Windows version Postgres implements [SSPI](https://www.postgresql.org/docs/15/sspi-auth.html) protocol so it can work with Windows Authentication using NTLM or Kerberos protocols under the hood.
+
+Upstream Babelfish project [supports GSSAPI](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish-db-authentication.html#babelfish-active-directory) for TDS logins, it can be used with [AWS Directory Service](https://aws.amazon.com/directoryservice/). Though GSSAPI support is NOT included with WiltonDB Linux builds.
 
 Mapping between OS and DB logins
 --------------------------------
+
+When OS user is logging into DB using Single Sign-On, DB server obtains OS user name as a part of login process. But then DB server needs to find out which DB account to use for this incoming OS user. To solve this, Postgres supports [pg_ident.conf user name maps](https://www.postgresql.org/docs/15/auth-username-maps.html).
+
+Such OS-to-DB user name mapping is currently NOT supported in WiltonDB for TDS connections.
 
 Setting up Windows Authentication in WiltonDB
 ---------------------------------------------
