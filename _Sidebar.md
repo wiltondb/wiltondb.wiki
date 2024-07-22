@@ -53,4 +53,5 @@
 
 * [**Database monitoring**](Database-monitoring)
 * [**Logins and users**](Logins-and-users)
+* [**Windows Authentication**](Windows-Authentication)
 </details>
