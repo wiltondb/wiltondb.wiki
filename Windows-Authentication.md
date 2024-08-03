@@ -109,7 +109,16 @@ To solve this `listen_addresses` configuration parameter needs to be changed fro
 ![03](https://github.com/user-attachments/assets/a95f538d-f80f-4d57-8573-4d359fe62a97)
 ![04](https://github.com/user-attachments/assets/500f1971-d7dc-4fbb-85a2-32e2ae75a6e6)
 
-The second required step is to create a DB login with name `wilton_winauth` that will be used for all OS users who will connect to DB using Windows Authentication. This `wilton_winauth` login cannot be used with password connections, password below is specified just to pass T-SQL syntax requirements, its value is unimportant:
+The second required step is to create a DB login that will be used for OS users connecting to DB using Windows Authentication.
+
+There are two possible options:
+
+ - create a DB login for each OS user; login name must be exactly the same as OS user name (with the exception of `@` symbol that must be replaced with `_`):
+
+```tsql
+create login [MicrosoftAccount\alex_wiltondb.com] from windows
+```
+ - alternatively, create a single `wilton_winauth` login, that will be used as a fallback for all OS users; this special login cannot be used with password connections, password below is specified just to pass T-SQL syntax requirements, its value is unimportant:
 
 ```tsql
 create login wilton_winauth with password = 'unused'
@@ -119,24 +128,18 @@ Now connect from SSMS using the same machine name and choosing Windows Authentic
 
 ![05](https://github.com/user-attachments/assets/83aae01b-2442-4296-ae5a-f02db1ed72a3)
 
-After connection is established `wilton_winauth` login will be displayed in Object Explorer:
+After connection is established DB login will be displayed in Object Explorer:
 
 ![06](https://github.com/user-attachments/assets/86d6e925-1aa4-4905-a596-4b6011199c25)
 
-This login can create objects in `master` database (in `guest` schema), but won't have any permissions in other databases. DB users [can be created for this login](https://github.com/wiltondb/wiltondb/wiki/Logins-and-users#granting-user-permissions-for-particular-tables) in particular DBs for fine-grained permission control.
+By default the new login can create objects in `master` database (in `guest` schema), but won't have any permissions in other databases. DB users [can be created for this login](https://github.com/wiltondb/wiltondb/wiki/Logins-and-users#granting-user-permissions-for-particular-tables) in particular DBs for fine-grained permission control.
 
 User sessions audit
 -------------------
 
-WiltonDB does NOT support neither `pg_ident.conf` OS-to-DB user mapping (like in Postgres) nor automatic import of AD users (like in MSSQL). All Windows Authentication users will be logged in under the same `wilton_winauth` DB login.
+WiltonDB does NOT support neither `pg_ident.conf` OS-to-DB user mapping (like in Postgres) nor automatic import of AD users (like in MSSQL). Windows Authentication users will be logged in either under the DB login that matches OS user name exactly, or under fallback `wilton_winauth` DB login (if it exists).
 
-To track down which OS user has opened particular connection (identified by PID), the following record is written to server log for every successful Windows Authentication connection:
-
-```
-2024-07-13 22:20:44.163 BST [5248] LOG:  Windows integrated authentication successful for user: MicrosoftAccount\alex@wiltondb.com
-```
-
-This OS user name can also be looked up from the same session using the following query:
+Original OS user name can be looked up from the same session using the following query:
 
 ```tsql
 select setting from pg_settings where name = 'wilton_winauth_os_user'
@@ -145,6 +148,17 @@ select setting from pg_settings where name = 'wilton_winauth_os_user'
 setting
 ----------------------------------
 MicrosoftAccount\alex@wiltondb.com
+```
+
+Current login name can be looked up using [suser_name](https://learn.microsoft.com/en-us/sql/t-sql/functions/suser-name-transact-sql?view=sql-server-ver16) function:
+
+```tsql
+select suser_name()
+```
+```
+suser_name
+----------------------------------
+MicrosoftAccount\alex_wiltondb.com
 ```
 
 The following query can be used to lookup the backend PID for current connection:
