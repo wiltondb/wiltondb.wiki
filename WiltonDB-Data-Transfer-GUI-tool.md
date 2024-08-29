@@ -3,7 +3,8 @@
  - [Prerequisites](#prerequisites)
  - [GUI Data Transfer tool overview](#gui-data-transfer-tool-overview)
  - [Export data from MSSQL](#export-data-from-mssql)
- - [Use Windows Authentication with MSSQL](#use-windows-authentication-with-mssql)
+ - [Connect to MSSQL instance by name](#connect-to-mssql-instance-by-name)
+ - [Use Windows Authentication with MSSQL and WiltonDB](#use-windows-authentication-with-mssql-and-wiltondb)
  - [Import data into WiltonDB](#import-data-into-wiltondb)
 
 Prerequisites
@@ -33,7 +34,7 @@ In this example we will use [AdventureWorks](https://learn.microsoft.com/en-us/s
 
 Install `bcp` utility (and the correct version of ODBC driver for it), download the [latest version](https://github.com/wiltondb/wdb_transfer/releases) of `wdb_transfer.exe`, run it, enter MSSQL connection parameters and press "Load DB names" button:
 
-![01](https://github.com/wiltondb/wiltondb/assets/9497509/cd30dad1-99d0-46dd-9c2a-2d8ddba1cd3c)
+![05](https://github.com/user-attachments/assets/379c1f03-16eb-4656-a568-c96b5dd4fb79)
 
 After database names are loaded, choose "AdventureWorks2019" in a drop-down list, table names and estimated number of rows in them will be displayed:
 
@@ -50,20 +51,37 @@ Export file is a ZIP archive that contains compressed binary records and a [form
 
 Note: the number of rows displayed for each table is an **estimated** number obtained from DB system catalogs. Getting actual number of rows from many tables is a relatively expensive operation. This **estimated number may be wildly different from the actual number**. When export is done from WiltonDB, the following [PostgreSQL-specific notes](https://wiki.postgresql.org/wiki/Count_estimate) are applicable. 
 
-Use Windows Authentication with MSSQL
--------------------------------------
+Connect to MSSQL instance by name
+---------------------------------
 
-[Windows Authentication](https://learn.microsoft.com/en-us/sql/relational-databases/security/choose-an-authentication-mode?view=sql-server-ver16#connecting-through-windows-authentication) can be used instead of login/password one when performing export from MSSQL. To use it enable "Use Windows Authentication" checkbox and specify the MSSQL instance name to connect to:
+MSSQL allows to connect to a DB instance by specifying an instance name (like `SQLEXPRESS`) instead of a TCP port number. In this case [SQLServer Browser](https://learn.microsoft.com/en-us/sql/tools/configuration-manager/sql-server-browser-service?view=sql-server-ver16) service is used to obtain the correct TCP port name before establishing the connection:
 
-![01](https://github.com/wiltondb/wiltondb/assets/9497509/b1de0f3b-a1a9-4ff1-b958-147e5338039e)
+![02](https://github.com/user-attachments/assets/56884e8f-0543-47ab-9ff0-0f81e5a3ff4f)
+
+To obtain TCP port number `wdb_transfer` utility requires the `SQLServer Browser` service to be running and to be accessible over UDP protocol in port 1434. Otherwise the following error is reported:
+
+![06](https://github.com/user-attachments/assets/d544fe34-fc39-48a0-8a1a-63d144fb924c)
+
+`wdb_transfer` also requires the TCP protocol to be enabled in SQL Server Configuration Manager:
+
+![01](https://github.com/user-attachments/assets/869c9373-a97b-4b61-a3fe-cbe8ca1e19e1)
+
+Otherwise the following error is reported:
+
+![03](https://github.com/user-attachments/assets/7a6ffb15-ee84-48ea-88b1-d2e2fd76def9)
+
+Use Windows Authentication with MSSQL and WiltonDB
+--------------------------------------------------
+
+[Windows Authentication](https://learn.microsoft.com/en-us/sql/relational-databases/security/choose-an-authentication-mode?view=sql-server-ver16#connecting-through-windows-authentication) can be used instead of login/password. To use it enable "Use Windows Authentication" checkbox:
+
+![04](https://github.com/user-attachments/assets/abb31f79-58cf-4521-8bd5-123a9bb7129f)
 
 Note, that for Windows Authentication to work it may be necessary to specify the "hostname" not as an IP address, but as a Windows machine name. Otherwise connection check and database names load may pass, but `bcp.exe` invocation may fail with "Cannot generate SSPI context" error.
 
-Also, when Windows Authentication is enabled, [SQL Server Browser service](https://learn.microsoft.com/en-us/sql/tools/configuration-manager/sql-server-browser-service?view=sql-server-ver16) is used to fetch the actual TCP port to connect to specified MSSQL instance. Make sure that **SQL Server Browser service is enabled**.
-
 [-T flag](https://learn.microsoft.com/en-us/sql/tools/bcp-utility?view=sql-server-ver16#-t) is used when `bcp.exe` is run with Windows Authentication enabled.
 
-Windows Authentication is **NOT supported with WiltonDB**.
+To use Windows Authentication with WiltonDB it is necessary first to create the appropriate DB logins, see detail on [Windows Authentication wiki page](https://github.com/wiltondb/wiltondb/wiki/Windows-Authentication#setting-up-windows-authentication-in-wiltondb).
 
 Import data into WiltonDB
 -------------------------
