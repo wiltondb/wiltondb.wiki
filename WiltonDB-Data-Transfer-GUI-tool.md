@@ -6,6 +6,7 @@
  - [Connect to MSSQL instance by name](#connect-to-mssql-instance-by-name)
  - [Use Windows Authentication with MSSQL and WiltonDB](#use-windows-authentication-with-mssql-and-wiltondb)
  - [Import data into WiltonDB](#import-data-into-wiltondb)
+ - [Command-line interface to Data Transfer tool](#command-line-interface-to-data-transfer-tool)
 
 Prerequisites
 -------------
@@ -104,3 +105,92 @@ After import is complete we can browse imported data in SSMS:
 
 ![09](https://github.com/wiltondb/wiltondb/assets/9497509/4ed1db1b-5bf1-4a9f-843e-70c57fb843fb)
 
+Command-line interface to Data Transfer tool
+--------------------------------------------
+
+Beginning with version `1.4.0` data transfer tool is additionally provided as a command-line utility `wdb_transfer_cli.exe` that can export all tables from the specified DB or import all table files from the specified ZIP file.
+
+Usage:
+
+```
+> wdb_transfer_cli.exe -h
+Data transfer tool for WiltonDB
+
+Usage: wdb_transfer_cli.exe [OPTIONS] --hostname <hostname> --database <database> <command>
+
+Arguments:
+  <command>  Specifies the task to perform, either 'export' or 'import'
+
+Options:
+  -s, --hostname <hostname>        Specifies the hostname of the DB to which to connect.
+  -p, --port <port>                Specifies the TCP port of the DB to which to connect.
+  -n, --instance <instance>        Specifies the instance name of SQL Server to which to connect.
+  -u, --username <username>        Specifies the login name used to connect to DB.
+  -x, --password <password>        Specifies the password for the login ID. If this option isn't used, the password is read from WDBTRANSFERPASSWORD environment variable.
+  -w, --windows_auth               Specifies that the tool connects to DB with a trusted connection using integrated security.
+  -d, --database <database>        Specifies the database to connect to.
+  -c, --check_certificate          Enforce the validation of the DB server certificate.
+  -i, --input_file <input_file>    Specifies the path to input data file.
+  -o, --output_file <output_file>  Specifies the path to output data file.
+  -r, --overwrite_output_file      Overwrite existing output file.
+  -h, --help                       Print help
+  -V, --version                    Print version
+```
+
+Export data from WiltonDB or MSSQL connecting by username and password:
+
+```
+> wdb_transfer_cli.exe export -s 127.0.0.1 -p 1433 -u wilton -x wilton -d db1 -o db1.zip
+
+Loading tables ...
+dbo.tab1 2 rows
+dbo.tab2 3 rows
+Running export ...
+[...]
+Zipping destination directory ....
+db1/
+db1/dbo.tab1.bcp.zstd
+db1/dbo.tab1.xml
+db1/dbo.tab2.bcp.zstd
+db1/dbo.tab2.xml
+Export complete
+```
+
+Export data overwriting the output file (`-r` switch):
+
+```
+wdb_transfer_cli.exe export -s 127.0.0.1 -p 1433 -u wilton -x wilton -d db1 -o db1.zip -r
+```
+
+Export data using DB password from `WDBTRANSFERPASSWORD` environment variable:
+
+```
+set WDBTRANSFERPASSWORD=wilton
+wdb_transfer_cli.exe export -s 127.0.0.1 -p 1433 -u wilton -d db1 -o db1.zip
+```
+
+Export data connecting to WiltonDB or MSSQL using [Windows Authentication](https://github.com/wiltondb/wiltondb/wiki/Windows-Authentication#setting-up-windows-authentication-in-wiltondb) (`-w` switch):
+
+```
+wdb_transfer_cli.exe export -s DESKTOP-JS80C9O -p 1433 -d db1 -o db1.zip -w
+```
+
+Export data from MSSQL named instance (`-n` option):
+
+```
+wdb_transfer_cli.exe export -s 127.0.0.1 -n SQLEXPRESS -u mylogin -x mypwd -d db1 -o db1.zip
+```
+
+Import data into WiltonDB or MSSQL (empty schema must be pre-created in the specified DB):
+
+```
+> wdb_transfer_cli.exe import -s 127.0.0.1 -p 1433 -u wilton -x wilton -d db1 -i db1.zip
+
+Loading tables ...
+dbo.tab1 19 B
+dbo.tab2 19 B
+Running import: db1.zip ...
+[...]
+Cleaning up work directory ....
+Import complete
+```
