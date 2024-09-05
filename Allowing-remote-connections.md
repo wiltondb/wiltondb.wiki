@@ -21,7 +21,7 @@ When WiltonDB installation is completed and Windows service is started, both TDS
 Run the following in the Command Prompt to check this:
 
 ```
-netstat -nta
+netstat -na
 ```
 
 ![remote_01](https://github.com/wiltondb/wiltondb/assets/9497509/b1989af6-dde3-47c1-be7d-57bf81496b4a)
@@ -29,7 +29,7 @@ netstat -nta
 Changing default password
 -------------------------
 
-Before allowing remote access is is advised to change the default password for `wilton` user to some strong secret password.
+Before allowing remote access it is advised to change the default password for `wilton` user to some strong secret password.
 
 Connect to WiltonDB [from PgAdmin](Using-PgAdmin-with-WiltonDB) and run the following query:
 
@@ -73,7 +73,7 @@ Restart WiltonDB service using Windows Service Control Manager:
 Run the following in the Command Prompt to check that `0.0.0.0` address is actually used now for both `1433` and `5432` ports:
 
 ```
-netstat -nta
+netstat -na
 ```
 
 ![remote_05](https://github.com/wiltondb/wiltondb/assets/9497509/9a73293e-38c2-40da-bb04-ac906f3011d1)
