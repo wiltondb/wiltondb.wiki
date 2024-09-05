@@ -121,3 +121,5 @@ bcp AdventureWorks2019.Sales.SalesOrderDetail in SalesOrderDetail.bcp -S 127.0.0
 Network packet size (bytes): 4096
 Clock Time (ms.) Total     : 6484   Average : (18710.21 rows per sec.)
 ```
+
+See also: [Command-line interface to Data Transfer tool](https://github.com/wiltondb/wiltondb/wiki/WiltonDB-Data-Transfer-GUI-tool#command-line-interface-to-data-transfer-tool)
