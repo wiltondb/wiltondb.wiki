@@ -86,3 +86,5 @@ Export all objects from the specified database (may take a long time):
 ```
 wdb_schema.exe -s DESKTOP-JS80C9O -n SQLEXPRESS -w -d test1
 ```
+
+**Next: [Data import with sqlcmd](Data-import-with-sqlcmd)**
