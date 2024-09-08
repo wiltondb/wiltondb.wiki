@@ -15,7 +15,7 @@ Prerequisites
 Schema Export tool overview
 ---------------------------
 
-`wdb_schema.exe` is a command-line tool that can export DB schema from MSSQL. It is based on the same [DB-introspection framework](https://learn.microsoft.com/en-us/sql/relational-databases/server-management-objects-smo/sql-server-management-objects-smo-programming-guide?view=sql-server-ver16) that is used by SSMS for [exporting schema from GUI](https://github.com/wiltondb/wiltondb/wiki/Schema-import-with-SSMS).
+[wdb_schema.exe](https://github.com/wiltondb/wdb_schema) is a command-line tool that can export DB schema from MSSQL. It is based on the same [DB-introspection framework](https://learn.microsoft.com/en-us/sql/relational-databases/server-management-objects-smo/sql-server-management-objects-smo-programming-guide?view=sql-server-ver16) that is used by SSMS for [exporting schema from GUI](https://github.com/wiltondb/wiltondb/wiki/Schema-import-with-SSMS).
 
 `wdb_schema.exe` can export either a single specified table definition, or all the objects from the specified DB.
 
