@@ -69,6 +69,13 @@ Export single table connecting to a named MSSQL instance:
 wdb_schema.exe -s DESKTOP-JS80C9O -n SQLEXPRESS -u mylogin -x mypwd -d test1 -t tab1
 ```
 
+Export single table connecting to MSSQL specifying password in environment variable:
+
+```
+set WDBSCHEMAPASSWORD=mypwd
+wdb_schema.exe -s DESKTOP-JS80C9O -n SQLEXPRESS -u mylogin -d test1 -t tab1
+```
+
 Export single table connecting to MSSQL using Windows Authentication:
 
 ```
