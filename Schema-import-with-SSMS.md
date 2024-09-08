@@ -57,6 +57,6 @@ Open "New Query" for WiltonDB connection, open `aw_schema.sql` and run it:
 
 Multiple error messages are generated for schema details not supported in WiltonDB. In case of AdventureWorks `ALTER DATABASE` and other errors do not prevent the majority of the schema and T-SQL stored procedures to be imported. Running this step on a database schema for your applications it makes sense to inspect the errors carefully and adjust the schema SQL file where possible. [Babelfish Compass](https://github.com/babelfish-for-postgresql/babelfish_compass#babelfish-compass) tool can be used to generate the report for schema file and rewrite some of unsupported SQL statements.
 
-**Next: [Data import with sqlcmd](Data-import-with-sqlcmd)**
+**Next: [WiltonDB Schema Export command‐line tool](WiltonDB-Schema-Export-command‐line-tool)**
 
 
