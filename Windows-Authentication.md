@@ -113,12 +113,14 @@ The second required step is to create a DB login that will be used for OS users 
 
 There are two possible options:
 
- - create a DB login for each OS user; login name must be exactly the same as OS user name (with the exception of `@` symbol that must be replaced with `_`):
+ 1. create a DB login for each OS user; login name must be exactly the same as OS user name; it is created in `domain\username` format with the following restrictions:
+   - spaces in a domain name (for example, `NT AUTHORITY\LOCAL SERVICE` user) must be replaced with dash `-`
+   - `@` symbol is in a user name (for example, `MicrosoftAccount\alex@wiltondb.com` user) must be replaced with underscore `_`
 
 ```tsql
 create login [MicrosoftAccount\alex_wiltondb.com] from windows
 ```
- - alternatively, create a single `wilton_winauth` login, that will be used as a fallback for all OS users; this special login cannot be used with password connections, password below is specified just to pass T-SQL syntax requirements, its value is unimportant:
+ 2. alternatively, create a single `wilton_winauth` login, that will be used as a fallback for all OS users; this special login cannot be used with password connections, password below is specified just to pass T-SQL syntax requirements, its value is unimportant:
 
 ```tsql
 create login wilton_winauth with password = 'unused'
